@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <link rel="icon" href="img/favicons/favicon.ico">
+    <title>Upendra Bhanja's Chitrakavya Bandhodaya</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/jquery.mobile-1.4.5.min.css" />
+    <style>
+      .content{
+          position: relative;
+          display: flex;
+          width: 100%;
+          height: 520px;
+      }
+      .content div{
+          flex-direction: column;
+          justify-content: center;
+          flex: 1;
+      }
+      .text{
+          background-color: white; 
+          text-align: left;
+      }
+
+      .image{
+          position: relative;
+          z-index: 0;
+      }
+
+      .image img {
+        /* make the width of the image equal to the parent width */
+        max-width:100%;
+        max-height:100%;
+      }
+
+      #bandhaImage {
+        position:absolute;
+        top:0;
+        left:0;
+        width:100%;
+        height:100%;
+        z-index:-1;
+        background-color: white;
+       }
+
+       h3 {
+        font-weight: bold;
+       }
+      /* Style for header container */
+      #header {
+          display: flex;
+          align-items: center; /* Vertically center all items */
+          justify-content: space-between; /* Image on left, button on right, text in center */
+          padding: 10px;
+          border-bottom: 1px solid rgba(0,0,0,.1);
+          width: 100%;
+      }
+
+      /* Style for header text container */
+      .header-text {
+          display: flex;
+          flex-direction: column; /* Stack English and Odia headers vertically */
+          align-items: center; /* Center headers horizontally */
+          flex-grow: 1; /* Allow text to take available space */
+      }
+
+      /* Style for English header */
+      .head.english {
+          font-size: 1.2em; /* Smaller than Odia text */
+          font-weight: bold; /* Less prominent than Odia */
+          margin: 0 0 5px 0; /* Small bottom margin to separate from Odia */
+          text-align: center;
+      }
+
+      /* Style for Odia header */
+      .head.odia {
+          font-size: 1.5em; /* Slightly larger for prominence */
+          font-weight: bold;
+          margin: 0;
+          text-align: center;
+      }
+
+      /* Style for header image link */
+      .header-img {
+          flex-shrink: 0; /* Prevent image from shrinking */
+      }
+
+      /* Style for header button */
+      .header-btn {
+          font-size: 14px;
+          padding: 5px 10px;
+          line-height: 1.5;
+          flex-shrink: 0; /* Prevent button from shrinking */
+      }
+
+      /* Adjust header for smaller screens */
+      @media screen and (max-width: 420px) {
+          .head.english {
+              font-size: 0.9em; /* Smaller font for mobile */
+              padding: 0.2em 0;
+          }
+          .head.odia {
+              font-size: 1em; /* Adjusted from original */
+              padding: 0.2em 0;
+              width: 20em;
+              margin: 0 auto;
+          }
+          #header {
+              flex-wrap: wrap; /* Allow wrapping if space is tight */
+              gap: 5px; /* Add spacing between elements if wrapped */
+          }
+      }
+      /* Smaller buttons for media controls */
+      .media-btn {
+          font-size: 12px;
+          padding: 4px 8px;
+          margin: 0 2px;
+      }
+      .control-group {
+          display: flex;
+          align-items: center;
+          margin: 0 10px;
+      }
+      #current-delay {
+          margin: 0 10px;
+          align-self: center;
+          font-size: 12px; /* Adjust this value as needed, e.g., 10px or 14px */
+      }
+
+      #helppage main p.copyright::before {
+          content: '©';
+          font-size: 1em;
+          margin-right: 5px;
+      }
+      
+    </style>
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+    <script>window.jQuery || document.write('<script src="../../assets/js/vendor/jquery-slim.min.js"><\/script>')</script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/jquery-1.11.2.min.js"></script>
+    <script src="js/jquery.mobile-1.4.5.js"></script>
+  </head>
+
+  <body style="text-align: center;" >
+    <div data-role="page" id="mainpage" class="head d-flex w-100 h-100 flex-column">
+      <header id="header">
+          <a href="#" class="header-img">
+            <img src="img/10_big.jpg" width="50" height="50" class="d-inline-block align-top" alt="">
+          </a>
+          <div class="header-text">
+            <h3 class="head english">Chitrakavya Bandhodaya by Kavi Samrat Upendra Bhanja</h3>
+            <h2 class="head odia">କବି ସମ୍ରାଟ୍‌ ଉପେନ୍ଦ୍ର ଭଞ୍ଜ କୃତ ଚିତ୍ରକାବ୍ୟ ବନ୍ଧୋଦୟ</h2>
+          </div>
+          <a href="#helppage" data-ajax="false" data-rel="dialog" data-transition="pop" class="ui-btn header-btn ui-corner-all">About</a>
+      </header>
+
+      <main class="content">
+          <div id="bandhaDiv" class="image">
+            <object id="bandhaImage" data="" type="image/svg+xml"></object>
+          </div>
+          <div class="text">
+            <h3 id="bandhaName"></h3>
+              <p id="bandhaText"></p>
+          </div>
+      </main>
+      <footer style="border-top: 1px solid rgba(0,0,0,.1); padding: 10px 0;">
+        <!-- <div data-role = 'footer' data-id="persistent" data-position='fixed' data-tap-toggle="false"  data-theme = 'b'> -->
+        
+        <!-- <nav aria-label="..."> -->
+          <ul class="pagination justify-content-center" >
+            <li class="page-item disabled" id="pagePrev">
+              <a class="page-link" id="prev">&laquo;</a>
+            </li>
+            <li class="page-item active" id="page0" style="z-index: 0;">
+              <a class="page-link" id="0">ଅଟାଳୀ ବନ୍ଧ</a>
+            </li>
+            <li class="page-item" id="page1" style="z-index: 0;">
+              <a class="page-link" id="1">ପାଶ ବନ୍ଧ</a>
+            </li>
+            <li class="page-item" id="page2" style="z-index: 0;">
+              <a class="page-link" id="2">ନାଗଫାଶ ବନ୍ଧ</a>
+            </li>
+            <li class="page-item" id="pageNext">
+              <a class="page-link" id="next">&raquo;</a>
+            </li>
+          </ul>
+        <!-- </nav> -->
+          <div id="media-controls" class="d-flex justify-content-center mt-2">
+            <div class="control-group">
+              <button id="step-prev" class="btn btn-secondary media-btn" title="Step Backward">&lt;&lt;</button>
+              <button id="play-pause" class="btn btn-primary media-btn" title="Play/Pause">▶</button>
+              <button id="step-next" class="btn btn-secondary media-btn" title="Step Forward">&gt;&gt;</button>
+            </div>
+            <div class="control-group">
+              <button id="slower" class="btn btn-secondary media-btn" title="Slower">−</button>
+              <span id="current-delay" class="mx-2 align-self-center">Speed: 100ms</span>
+              <button id="faster" class="btn btn-secondary media-btn" title="Faster">+</button>
+            </div>
+          </div>
+      </footer>
+    </div>
+
+    <div data-role="page" id="helppage" data-add-back-btn="true" class="head">
+      <header id="header">
+          <a href="#" class="header-img">
+            <img src="img/10_big.jpg" width="50" height="50" class="d-inline-block align-top" alt="">
+          </a>
+          <div class="header-text">
+            <h3 class="head english">About Chitrakavya Bandhodaya by Kavi Samrat Upendra Bhanja</h3>
+            <h2 class="head odia">କବି ସମ୍ରାଟ୍‌ ଉପେନ୍ଦ୍ର ଭଞ୍ଜ କୃତ ଚିତ୍ରକାବ୍ୟ ବନ୍ଧୋଦୟ ବିଷୟରେ</h2>
+          </div>
+          <a href="#mainpage" id="backBtn2" data-ajax="false" data-rel="back" class="ui-btn header-btn ui-corner-all">Back</a>
+      </header>
+
+      <main style="text-align: left; padding: 1em;">
+        <p>
+          
+        </p>
+        <p> This work is a tribute to one of the greatest poet of Odisha, Kabi Samrat <a href="https://en.wikipedia.org/wiki/Upendra_Bhanja">Upendra Bhanja</a>. The idea here is to visualize the Chitrakavyas of Kavi Samrat Upendra Bhanja rendered in his famous book “Chitrakavya Bandhodaya”. Chitra-kavya (picture-poetry) is an ancient Indian tradition of writing poetry in visual patterns by play of meaning (shabdalankara). A Chitra-kavya, also known as a <i>Bandha</i> is created by composing a piece of verse specially designed to be fitted in a visual pattern or geometric arrangements; the reading of the verse is governed by the nature of the pattern used. Chitra-kavyas aim to generate a sense of wonder by resorting to unusual management of certain meters, innovative poetic structures, designs or patterns resembling objects or their movements that one commonly sees in life, so as to evoke poetic or emotive images where sounds of syllables and letters take a visible form. 
+        </p>
+
+        <p>In “Chitrakavya Bandhodaya”, Upendra Bhanja has arranged the entire poem in total 85 <i>bandhas</i>. Understanding the path of the poem text in those <i>bandhas</i> is a complex task. This project is a unique visualization effort to highlight the path in the <i>bandha</i> while highlighting the text in the poem. 
+        </p>
+        
+        <p>© Developed by: Dr. Swarupananda Bissoyi (swarupananda@gmail.com)</p>   
+      </main>
+    </div>
+    
+    <script>
+      var delay = 200 ;
+      var opacityValue = 0.2 ;
+      var textHighlightColor = "yellow";
+      var currLoadedBandhaIndex = 0 ;
+      var totalPages = 0 ;
+      var page1 = 0, page2 = 1, page3 = 2 ;
+      var loopTimer = null ;
+      var currPage = document.getElementById("page0") ;
+      const pageItems = document.querySelectorAll('.page-item');
+      const pageLinks = document.querySelectorAll('.page-link');
+      var currentStep = 0;
+      var circles = [];
+      var isPlaying = false;
+      var svgDoc = null;
+      var originalOpacities = [];
+
+      function enableDisablePrevNext() {
+        if (page1 == 0) {
+          // disable prev
+          pageItems[0].setAttribute("class", "page-item disabled") ;
+        }
+        else
+          pageItems[0].setAttribute("class", "page-item") ;
+        
+        if (page3 == totalPages-1 ) {
+          // disable next
+          pageItems[4].setAttribute("class", "page-item disabled") ;
+        }
+        else
+          pageItems[4].setAttribute("class", "page-item") ;
+      }
+      
+      //handle prev
+      pageLinks[0].addEventListener('click', function handleClick(e) {
+        if (page1 > 0 ) {
+          page1-- ; page2-- ; page3-- ;
+          currLoadedBandhaIndex-- ;
+          pageLinks[1].innerHTML = bandhas.entries[page1].name ;
+          pageLinks[2].innerHTML = bandhas.entries[page2].name ;
+          pageLinks[3].innerHTML = bandhas.entries[page3].name ;
+          enableDisablePrevNext() ;
+          loadBandha(currLoadedBandhaIndex) ;
+        }
+      });
+      
+      //handle next
+      pageLinks[4].addEventListener('click', function handleClick(e) {
+        if (page3 < totalPages ) {
+          page1++ ; page2++ ; page3++ ;
+          currLoadedBandhaIndex++ ;
+          pageLinks[1].innerHTML = bandhas.entries[page1].name ;
+          pageLinks[2].innerHTML = bandhas.entries[page2].name ;
+          pageLinks[3].innerHTML = bandhas.entries[page3].name ;
+          enableDisablePrevNext() ;
+          loadBandha(currLoadedBandhaIndex) ;
+        }
+      });
+      
+      pageLinks[1].addEventListener('click', function handleClick(e) {
+        currPage.setAttribute("class", "page-item") ;
+        pageItems[1].setAttribute("class", "page-item active") ;
+        currPage = e.target.parentElement ;
+        currLoadedBandhaIndex = page1 ;
+        loadBandha(currLoadedBandhaIndex) ;
+      });
+
+      pageLinks[2].addEventListener('click', function handleClick(e) {
+        currPage.setAttribute("class", "page-item") ;
+        pageItems[2].setAttribute("class", "page-item active") ;
+        currPage = e.target.parentElement ;
+        currLoadedBandhaIndex = page2 ;
+        loadBandha(currLoadedBandhaIndex) ;
+      });
+
+      pageLinks[3].addEventListener('click', function handleClick(e) {
+        currPage.setAttribute("class", "page-item") ;
+        pageItems[3].setAttribute("class", "page-item active") ;
+        currPage = e.target.parentElement ;
+        currLoadedBandhaIndex = page3 ;
+        loadBandha(currLoadedBandhaIndex) ;
+      });
+
+      function makeSpanOfCharacters(text) {
+        let newstr = "";
+        let i = 0 ;
+        let syllable = "<span id='t" + i++ + "'>";
+        const numbersAndPurnachhedaAndSpace = "୦୧୨୩୪୫୬୭୮୯। \n";
+        const maatraas = 'ାିୀୁୂୃେୈୋୌଂଁଃ';
+        
+        for (let index = 0; index < text.length; index++) {
+            
+          const ch = text[index];
+            const nextChar = index < text.length - 1 ? text[index + 1] : '\0';
+            const nextToNextChar = index < text.length - 2 ? text[index + 2] : '\0';
+            
+            if ( numbersAndPurnachhedaAndSpace.indexOf(ch) != -1 )
+            {
+              syllable += ch;
+              continue ;
+            }
+
+            // Append current character to syllable
+            syllable += ch;
+
+            // Check if the next character is a maatraa
+            if (maatraas.includes(nextChar)) {
+                syllable += nextChar;
+                index++;
+                // Special case: multiple maatraas, e.g., କିଁଆ
+                if (maatraas.includes(nextToNextChar)) {
+                    syllable += nextToNextChar;
+                    index++;
+                }
+                isEnd = true;
+            } else if (nextChar === '\u200D' && nextToNextChar === '\u0B4D') {
+                // Handle Zero Width Non-Joiner (ZWNJ) followed by \u0B4D
+                // Case of ର‍୍ୟାକେଟ୍‌
+                syllable += nextChar;
+                index++;
+                syllable += nextToNextChar;
+                index++;
+                isEnd = false;
+            } else if (nextChar === '\u0B4D') {
+                // Handle consonant conjunction
+                syllable += nextChar;
+                index++;
+                // Handle cases where \u0B4D is the last character, e.g., ସ୍ବରୁପ୍
+                if (nextToNextChar === '\0') {
+                    syllable += '\u200C'; // Add Zero Width Joiner
+                    isEnd = true;
+                } else {
+                    isEnd = false;
+                }
+            } else {
+                isEnd = true;
+            }
+
+            if (isEnd) {
+                syllable += "</span>" ;
+                newstr += syllable;
+                syllable="<span id='t" + i++ + "'>" ;
+            }
+        }
+        return newstr;
+        
+      }
+
+      function preProcessText(text) {
+        let newText = "";
+        let start = text.indexOf("<start>");
+        const end = text.indexOf("<end>");
+        const endText = text.substring(end + "<end>".length);
+        newText = text.substring(0,start) ;
+        start += "<start>".length ;
+        const textBetweenStartAndEnd = text.substring(start, end);
+        newText += makeSpanOfCharacters ( textBetweenStartAndEnd ) ;
+        newText += endText ;
+        newText =  newText.replace(/\n/g, "<br>");
+        return newText ;
+      }
+
+      function resetHighlights() {
+        for (let i = 0; i < circles.length; i++) {
+          circles[i].style['stroke'] = "none";
+          circles[i].style['stroke-width'] = "0";
+          circles[i].style['stroke-opacity'] = "0";
+          circles[i].style['opacity'] = originalOpacities[i] || "0.0";
+          const text = document.getElementById("t" + i);
+          if (text) text.style.backgroundColor = "";
+        }
+        currentStep = 0 ;
+      }
+
+      function highlightStep(move) {
+        if (currentStep < 0 || currentStep > circles.length) return;
+
+        // Remove red border from previous step if moving forward
+        if (move=="forward" && currentStep >= 0) {
+          if (currentStep > 0 ) {
+            const prevCircle = circles[currentStep-1];
+            //prevCircle.style['opacity'] = originalOpacities[currentStep] || "0.0";
+            prevCircle.style['stroke'] = "none";
+            prevCircle.style['stroke-width'] = "0";
+            prevCircle.style['stroke-opacity'] = "0";
+          }
+          // Apply highlight (opacityValue) and red border to next step
+          circles[currentStep].style['opacity'] = opacityValue;
+          circles[currentStep].style['stroke'] = "red";
+          circles[currentStep].style['stroke-width'] = "10";
+          circles[currentStep].style['stroke-opacity'] = "1";
+
+          // Highlight corresponding text
+          const text = document.getElementById("t" + currentStep);
+          if (text) text.style.backgroundColor = textHighlightColor;
+
+        }
+        // Dehighlight current step if moving backward
+        else if (move=="backward" && currentStep >= 0 && currentStep < circles.length) {
+          const currentCircle = circles[currentStep];
+          currentCircle.style['stroke'] = "none";
+          currentCircle.style['stroke-width'] = "0";
+          currentCircle.style['stroke-opacity'] = "0";
+          currentCircle.style['opacity'] = originalOpacities[currentStep] || "0.0";
+          const currentText = document.getElementById("t" + currentStep);
+          if (currentText) currentText.style.backgroundColor = "";
+
+          // Apply highlight only the red border to previous step, circle opacity is already there
+          // circles[currentStep-1].style['opacity'] = opacityValue;
+          circles[currentStep-1].style['stroke'] = "red";
+          circles[currentStep-1].style['stroke-width'] = "10";
+          circles[currentStep-1].style['stroke-opacity'] = "1";
+          //text is already highlighted so no need
+          // const text = document.getElementById("t" + currentStep-1);
+          // if (text) text.style.backgroundColor = textHighlightColor;
+        }
+      }
+
+      function startAnimation() {
+        if (isPlaying) return;
+        isPlaying = true;
+        document.getElementById("play-pause").innerText = "❚❚";
+        loopTimer = setInterval(() => {
+          if (currentStep >= circles.length) {
+            stopAnimation();
+            return;
+          }
+          highlightStep("forward");
+          currentStep++;
+        }, delay);
+      }
+
+      function stopAnimation() {
+        if (loopTimer) clearInterval(loopTimer);
+        isPlaying = false;
+        document.getElementById("play-pause").innerText = "▶";
+      }
+
+      function stepForward() {
+        stopAnimation();
+        if (currentStep < circles.length) {
+          highlightStep("forward");
+          currentStep++;
+        }
+      }
+
+      function stepBackward() {
+        stopAnimation();
+        if (currentStep > 0) {
+          currentStep--;
+          highlightStep("backward");
+        }
+      }
+
+      function updateDelay(newDelay) {
+        delay = Math.max(50, Math.min(1000, newDelay)); // Clamp between 50ms and 1000ms
+        document.getElementById("current-delay").innerText = `Speed: ${delay}ms`;
+      }
+
+      function loadBandha(bandhaIndex) {
+        console.log("loading Bandha " + bandhaIndex) ;
+        if (loopTimer) clearInterval(loopTimer);
+        stopAnimation();
+        currentStep = 0;
+        circles = [];
+        originalOpacities = [];
+
+        document.getElementById("bandhaName").innerHTML = bandhas.entries[bandhaIndex].name ;
+        document.getElementById("bandhaText").innerHTML = preProcessText(bandhas.entries[bandhaIndex].text) ;
+        
+        const bandha = document.getElementById("bandhaImage");
+        bandha.onload = e => {
+          console.log('loaded');
+          try {  
+            svgDoc = bandha.contentDocument;
+            circles = svgDoc.getElementsByTagName("circle");
+            for (let i = 0; i < circles.length; i++) {
+              originalOpacities[i] = circles[i].getAttribute("opacity") || "0.0";
+            }
+            resetHighlights();
+            startAnimation(); // Start animation after SVG is loaded
+          } catch(err) {
+            console.log('but cant access the document...');
+            console.error(err);
+          }
+        }
+        
+        bandha.data = "assets/svg/" + bandhas.entries[bandhaIndex].image ;
+      }
+
+      async function loadJSON() {
+        const response = await fetch("assets/chitrakavya-bandhodaya.json");
+        bandhas =  await response.json();
+        totalPages = bandhas.entries.length ;
+        currLoadedBandhaIndex = 0 ;
+        loadBandha(currLoadedBandhaIndex) ; // start with the first one
+      }
+      loadJSON() ;
+
+      // Media controls event listeners
+      document.getElementById("slower").addEventListener("click", () => updateDelay(delay + 50));
+      document.getElementById("faster").addEventListener("click", () => updateDelay(delay - 50));
+      document.getElementById("step-prev").addEventListener("click", stepBackward);
+      document.getElementById("step-next").addEventListener("click", stepForward);
+      document.getElementById("play-pause").addEventListener("click", () => {
+        if (isPlaying) {
+          stopAnimation();
+        } else {
+          if (currentStep >= circles.length) {
+            currentStep = 0;
+            resetHighlights();
+          }
+          startAnimation();
+        }
+      });
+
+</script>
+  </body>
+</html>
