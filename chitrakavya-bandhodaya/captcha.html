@@ -148,8 +148,11 @@
           font-weight: 600;
           letter-spacing: 0;
       }
-      @media screen and (max-width: 360px) {
-          .brand-sub { display: none; }                 /* very small phones: keep only the main name */
+      @media screen and (max-width: 480px) {
+          /* phones: never cut the title off. If it does not fit on one line, the subtitle
+             moves down to a second line as a whole */
+          .head.english.brand-title { white-space: normal; line-height: 1.25; font-size: clamp(0.9rem, 5vw, 1.35rem); }
+          .brand-sub { display: inline-block; }
       }
 
       /* blinking marker on the poem letter that was selected last */
