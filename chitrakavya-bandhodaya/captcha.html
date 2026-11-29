@@ -1,0 +1,907 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <link rel="icon" href="img/favicons/favicon.ico">
+    <title>Chitrakavya — Verses of Wonder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,600&display=swap" rel="stylesheet">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/jquery.mobile-1.4.5.min.css" />
+    <style>
+      .content{
+          position: relative;
+          display: flex;
+          width: 100%;
+          height: 520px;
+      }
+      .content div{
+          flex-direction: column;
+          justify-content: center;
+          flex: 1;
+      }
+      .text{
+          background-color: white; 
+          text-align: left;
+      }
+
+      .image{
+          position: relative;
+          z-index: 0;
+      }
+
+      .image img {
+        /* make the width of the image equal to the parent width */
+        max-width:100%;
+        max-height:100%;
+      }
+
+      #bandhaImage {
+        position:absolute;
+        top:0;
+        left:0;
+        width:100%;
+        height:100%;
+        z-index:-1;
+        background-color: white;
+       }
+
+       h3 {
+        font-weight: bold;
+       }
+
+       /* Style for header container */
+      #header {
+          display: flex;
+          align-items: center; /* Vertically center all items */
+          justify-content: space-between; /* Image on left, button on right, text in center */
+          padding: 10px;
+          border-bottom: 1px solid rgba(0,0,0,.1);
+          width: 100%;
+      }
+
+      /* Style for header text container */
+      .header-text {
+          display: flex;
+          flex-direction: column; /* Stack English and Odia headers vertically */
+          align-items: center; /* Center headers horizontally */
+          flex-grow: 1; /* Allow text to take available space */
+      }
+
+      /* Style for English header */
+      .head.english {
+          font-size: 1.2em; /* Smaller than Odia text */
+          font-weight: bold; /* Less prominent than Odia */
+          margin: 0 0 5px 0; /* Small bottom margin to separate from Odia */
+          text-align: center;
+      }
+      .head.tagline {
+        font-size: 1em;      /* Smaller than Odia text */
+        font-style: italic;     /* Makes the text italic */
+        font-weight: normal;    /* Less prominent than Odia */
+        margin: 0 0 5px 0;      /* Small bottom margin to separate from Odia */
+        text-align: center;
+      }
+
+      /* Style for Odia header */
+      .head.odia {
+          font-size: 1.5em; /* Slightly larger for prominence */
+          font-weight: bold;
+          margin: 0;
+          text-align: center;
+      }
+
+      /* Style for header image link */
+      .header-img {
+          flex-shrink: 0; /* Prevent image from shrinking */
+      }
+
+      /* Style for header button */
+      .header-btn {
+          font-size: 14px;
+          padding: 5px 10px;
+          line-height: 1.5;
+          flex-shrink: 0; /* Prevent button from shrinking */
+      }
+
+      /* Adjust header for smaller screens */
+      @media screen and (max-width: 420px) {
+          .head.english {
+              font-size: 0.9em; /* Smaller font for mobile */
+              padding: 0.2em 0;
+          }
+          .head.odia {
+              font-size: 1em; /* Adjusted from original */
+              padding: 0.2em 0;
+              width: 20em;
+              margin: 0 auto;
+          }
+          #header {
+              flex-wrap: wrap; /* Allow wrapping if space is tight */
+              gap: 5px; /* Add spacing between elements if wrapped */
+          }
+      }
+
+      /* Ornamented title, in the style of the logo wordmark */
+      .head.english.brand-title {
+          white-space: nowrap;                          /* always one line */
+          font-size: clamp(0.85rem, 3.8vw, 1.7rem);     /* scales down on phones */
+          margin: 0 0 5px 0;
+          padding-bottom: 3px;
+          color: #7a0f10;                               /* logo maroon */
+          background: linear-gradient(90deg, transparent, #f0b323 20%, #f0b323 80%, transparent)
+                      bottom / 100% 2px no-repeat;      /* thin gold underline, as in the logo */
+      }
+      .brand-name {
+          font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+          font-weight: 800;
+          font-variant: small-caps;                     /* large first letter, smaller capitals after it */
+          letter-spacing: 0.04em;
+      }
+      .brand-sub {
+          font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+          font-style: italic;
+          font-weight: 600;
+          letter-spacing: 0;
+      }
+      @media screen and (max-width: 360px) {
+          .brand-sub { display: none; }                 /* very small phones: keep only the main name */
+      }
+
+      /* blinking marker on the poem letter that was selected last */
+      @keyframes cvTextBlink { 0%, 100% { background-color: yellow; } 50% { background-color: transparent; } }
+      .cv-blink-text { animation: cvTextBlink 1s ease-in-out infinite; }
+
+      /* ---- Uniform brand colour (#7a0f10) for headings, buttons and copyright ---- */
+      :root { --brand: #7a0f10; --brand-tint: #f6e9e9; }
+
+      /* headings */
+      h1, h2, h3, h4, .head.tagline, .head.odia { color: var(--brand); }
+
+      /* copyright */
+      .copyright { color: var(--brand); }
+
+      /* buttons: About, Back, Undo, Reset and the page selector */
+      a.ui-btn.header-btn, a.ui-btn.header-btn:visited,
+      #undoBtn.btn, #resetBtn.btn,
+      .pagination .page-link {
+          color: var(--brand);
+          background-color: #fff;
+          border: 1px solid var(--brand);
+          text-shadow: none;
+      }
+      a.ui-btn.header-btn:hover, a.ui-btn.header-btn:focus,
+      #undoBtn.btn:hover, #resetBtn.btn:hover,
+      .pagination .page-link:hover {
+          color: var(--brand);
+          background-color: var(--brand-tint);
+          border-color: var(--brand);
+      }
+      a.ui-btn.header-btn:active,
+      #undoBtn.btn:active, #resetBtn.btn:active,
+      .pagination .page-item.active .page-link {
+          color: #fff;
+          background-color: var(--brand);
+          border-color: var(--brand);
+      }
+      #undoBtn.btn:focus, #resetBtn.btn:focus, .pagination .page-link:focus {
+          box-shadow: 0 0 0 0.2rem rgba(122, 15, 16, 0.25);
+      }
+      #undoBtn.btn:disabled, .pagination .page-item.disabled .page-link {
+          color: var(--brand);
+          background-color: #fff;
+          border-color: var(--brand);
+          opacity: 0.45;
+      }
+
+    </style>
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" crossorigin="anonymous"></script>
+    <script>window.jQuery || document.write('<script src="../../assets/js/vendor/jquery-slim.min.js"><\/script>')</script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/jquery-1.11.2.min.js"></script>
+    <script src="js/jquery.mobile-1.4.5.js"></script>
+  </head>
+
+  <body style="text-align: center;" >
+    <div data-role="page" id="mainpage" class="head d-flex w-100 h-100 flex-column">
+      <header id="header">
+          <a href="#" class="header-img">
+            <img src="img/logo.png" width="65" height="74" class="d-inline-block align-top" alt="">
+          </a>
+          <div class="header-text">
+            <h3 class="head english brand-title">
+              <span class="brand-name">Chitrakavya</span>
+              <span class="brand-sub">— Verses of Wonder</span>
+            </h3>
+            <h1 class="head tagline">Honouring the legacy of Odia poets: Kavi Samrat Upendra Bhanja, Brajaraja Singhdeo, Dwija Satyabadee, and many more</h1>
+          </div>
+          <a href="#helppage" data-ajax="false" data-rel="dialog" data-transition="pop" class="ui-btn header-btn ui-corner-all">About</a>
+      </header>
+
+      <main class="content">
+          <div id="bandhaDiv" class="image">
+            <object id="bandhaImage" data="" type="image/svg+xml"></object>
+          </div>
+          <div class="text">
+            <h3 id="bandhaName"></h3>
+              <p id="bandhaText"></p>
+          </div>
+      </main>
+      <div id="patternBar" style="display:flex; align-items:center; justify-content:center; gap:12px; padding:8px 0; min-height:48px;">
+        <span id="patternStatus" role="status" aria-live="polite" style="font-weight:bold;"></span>
+        <button type="button" id="undoBtn" data-role="none" class="btn btn-outline-secondary btn-sm" disabled>Undo</button>
+        <button type="button" id="resetBtn" data-role="none" class="btn btn-secondary btn-sm">Reset</button>
+      </div>
+      <footer style="border-top: 1px solid rgba(0,0,0,.1); padding: 10px 0;">
+          <ul class="pagination justify-content-center" >
+            <li class="page-item disabled" id="pagePrev">
+              <a class="page-link" id="prev">&laquo;</a>
+            </li>
+            <li class="page-item active" id="page0" style="z-index: 0;">
+              <a class="page-link" id="0">ଅଟାଳୀ ବନ୍ଧ</a>
+            </li>
+            <li class="page-item" id="page1" style="z-index: 0;">
+              <a class="page-link" id="1">ପାଶ ବନ୍ଧ</a>
+            </li>
+            <li class="page-item" id="page2" style="z-index: 0;">
+              <a class="page-link" id="2">ନାଗଫାଶ ବନ୍ଧ</a>
+            </li>
+            <li class="page-item" id="pageNext">
+              <a class="page-link" id="next">&raquo;</a>
+            </li>
+          </ul>
+      </footer>
+    </div>
+
+    <div data-role="page" id="helppage" data-add-back-btn="true" class="head">
+      <header id="header">
+          <a href="#" class="header-img">
+            <img src="img/logo.png" width="65" height="74" class="d-inline-block align-top" alt="">
+          </a>
+          <div class="header-text">
+            <h3 class="head english brand-title">
+              <span class="brand-sub">About</span>
+              <span class="brand-name">Chitrakavya</span>
+              <span class="brand-sub">— Verses of Wonder</span>
+            </h3>
+            <!-- <h2 class="head odia">କବି ସମ୍ରାଟ୍‌ ଉପେନ୍ଦ୍ର ଭଞ୍ଜ କୃତ ଚିତ୍ରକାବ୍ୟ ବନ୍ଧୋଦୟ ବିଷୟରେ</h2> -->
+          </div>
+          <a href="#mainpage" id="backBtn2" data-ajax="false" data-rel="back" class="ui-btn header-btn ui-corner-all">Back</a>
+      </header>
+
+      <main style="text-align: left; padding: 1em; max-width: 760px; margin: 0 auto; line-height: 1.6;">
+
+        <h4>Honouring the legacy of Odia poets</h4>
+        <p>Odia literature has a rare tradition called <em>chitrakavya</em>, or pictorial poetry, in which a poem is written into a picture so that the verse itself takes the shape of an object. In a <em>bandha</em>, the lines are fitted into a pattern and the letters together form a design. Each bandha is a poem and a puzzle in one, and its pattern is often hidden in plain sight.</p>
+        <p>This app honours the poets who made this art form: Kavi Samrat Upendra Bhanja, Brajaraja Singhdeo, Dwija Satyabadee, and the many others who made the Odia language a medium for wonder. The bandhas shown here are drawn from Kavi Samrat Upendra Bhanja&rsquo;s <em>Chitrakavya Bandhodaya</em>.</p>
+
+        <h4>The riddle</h4>
+        <p>Every picture hides a poem, and every poem hides a path. The path begins at the first letter of the verse and visits each letter in turn. Only one route through the letters is the true one, and your task is to trace it.</p>
+
+        <h4>How to play</h4>
+        <ol>
+          <li><strong>Choose a bandha</strong> from the page selector at the bottom of the screen.</li>
+          <li><strong>Start with the first letter</strong> of the poem. Touch it in the picture, and it lights up in the picture and in the verse beside it.</li>
+          <li><strong>Follow the poem letter by letter.</strong> Tap each letter in turn, or drag your finger from one to the next. A red line joins the letters you have visited.</li>
+          <li><strong>Take care with the order.</strong> Letters you merely pass over while dragging are not counted, but a letter you touch out of turn is marked in orange.</li>
+          <li><strong>Made a mistake?</strong> Press <em>Undo</em> to take back the last letter, or <em>Reset</em> to begin again.</li>
+          <li><strong>Reach the last letter</strong> of the verse in the correct order, and the riddle is solved.</li>
+        </ol>
+
+        <h4>A word on the letters</h4>
+        <p>The same letter can appear more than once in a verse, and the picture may use one spot for several of them. Always follow the order of the poem, not the look of the picture, and the path will lead you through.</p>
+
+        <h4>Letters that stand in for one another</h4>
+        <p>In the poetic construction of a bandha, certain letters may be used in place of one another, so the letter you find in the picture is not always identical to the one in the verse. Keep these equivalences in mind as you trace:</p>
+        <ul>
+          <li>The sibilants <strong>ସ</strong> (sa), <strong>ଶ</strong> (&#347;a) and <strong>ଷ</strong> (&#7779;a) may be used interchangeably.</li>
+          <li><strong>ଜ</strong> (ja) and <strong>ଯ</strong> (ya) may be used interchangeably.</li>
+          <li>A conjunct may be treated as the letter it contains. For example, <strong>ତ</strong> (ta), <strong>ନ୍ତ</strong> (nta) and <strong>ନ୍ତୋ</strong> (nto) may all be treated as the same.</li>
+        </ul>
+
+        <p style="text-align: center; font-style: italic; margin: 1.5em 0;">Trace the verse. Find the path. Rediscover the wonder.</p>
+
+        <hr>
+        <p class="copyright">&copy; Developed by: Dr. Swarupananda Bissoyi (swarupananda@gmail.com)</p>
+      </main>
+    </div>
+    
+    <script>
+      // --- configuration ---
+      var opacityValue = 0.2 ;
+      var textHighlightColor = "yellow";
+      var currLoadedBandhaIndex = 0 ;
+      var totalPages = 0 ;
+      var page1 = 0, page2 = 1, page3 = 2 ;
+
+      var currPage = document.getElementById("page0") ;
+      const pageItems = document.querySelectorAll('.page-item');
+      const pageLinks = document.querySelectorAll('.page-link');
+
+      // SVG / interaction state
+      var circles = [];
+      var svgDoc = null;
+      var originalOpacities = [];
+      var originalFills = [];
+      var lastSelectedIndex = null;
+      var drawnLines = []; // keep references to created <line> elements
+      var nextExpected = 0;   // index of the letter the user must select next (0 = first letter)
+      var totalLetters = 0;   // number of letters in the poem part between <start> and <end>
+      var patternDone = false; // true once the whole poem has been traced correctly
+      var steps = [];        // selections made so far: {pi: location index, idx: poem letter index, or -1 if it was a wrong letter}
+      var visRad = [];       // visible radius of the circle at each poem letter's location
+      var pts = [];          // poem-letter locations from the JSON (index = letter number)
+      var hitR = [];         // hit radius per poem letter (SVG units)
+      var pointCircles = []; // SVG circle element(s) at each poem letter's location
+      var allCircles = [];   // every circle element in the SVG (for reset)
+      var rubberLine = null; // live line that follows the finger/pointer while dragging
+
+      function enableDisablePrevNext() {
+        if (page1 == 0) {
+          pageItems[0].setAttribute("class", "page-item disabled") ;
+        }
+        else
+          pageItems[0].setAttribute("class", "page-item") ;
+        
+        if (page3 == totalPages-1 ) {
+          pageItems[4].setAttribute("class", "page-item disabled") ;
+        }
+        else
+          pageItems[4].setAttribute("class", "page-item") ;
+      }
+
+      // pagination handlers (unchanged)
+      pageLinks[0].addEventListener('click', function handleClick(e) {
+        if (page1 > 0 ) {
+          page1-- ; page2-- ; page3-- ;
+          currLoadedBandhaIndex-- ;
+          pageLinks[1].innerHTML = bandhas.entries[page1].name ;
+          pageLinks[2].innerHTML = bandhas.entries[page2].name ;
+          pageLinks[3].innerHTML = bandhas.entries[page3].name ;
+          enableDisablePrevNext() ;
+          loadBandha(currLoadedBandhaIndex) ;
+        }
+      });
+      pageLinks[4].addEventListener('click', function handleClick(e) {
+        if (page3 < totalPages ) {
+          page1++ ; page2++ ; page3++ ;
+          currLoadedBandhaIndex++ ;
+          pageLinks[1].innerHTML = bandhas.entries[page1].name ;
+          pageLinks[2].innerHTML = bandhas.entries[page2].name ;
+          pageLinks[3].innerHTML = bandhas.entries[page3].name ;
+          enableDisablePrevNext() ;
+          loadBandha(currLoadedBandhaIndex) ;
+        }
+      });
+      pageLinks[1].addEventListener('click', function handleClick(e) {
+        currPage.setAttribute("class", "page-item") ;
+        pageItems[1].setAttribute("class", "page-item active") ;
+        currPage = e.target.parentElement ;
+        currLoadedBandhaIndex = page1 ;
+        loadBandha(currLoadedBandhaIndex) ;
+      });
+      pageLinks[2].addEventListener('click', function handleClick(e) {
+        currPage.setAttribute("class", "page-item") ;
+        pageItems[2].setAttribute("class", "page-item active") ;
+        currPage = e.target.parentElement ;
+        currLoadedBandhaIndex = page2 ;
+        loadBandha(currLoadedBandhaIndex) ;
+      });
+      pageLinks[3].addEventListener('click', function handleClick(e) {
+        currPage.setAttribute("class", "page-item") ;
+        pageItems[3].setAttribute("class", "page-item active") ;
+        currPage = e.target.parentElement ;
+        currLoadedBandhaIndex = page3 ;
+        loadBandha(currLoadedBandhaIndex) ;
+      });
+
+      function makeSpanOfCharacters(text) {
+        let newstr = "";
+        let i = 0 ;
+        let syllable = "<span id='t" + i++ + "'>";
+        const numbersAndPurnachhedaAndSpace = "୦୧୨୩୪୫୬୭୮୯। \n";
+        const maatraas = 'ାିୀୁୂୃେୈୋୌଂଁଃ';
+        
+        for (let index = 0; index < text.length; index++) {
+            
+          const ch = text[index];
+            const nextChar = index < text.length - 1 ? text[index + 1] : '\0';
+            const nextToNextChar = index < text.length - 2 ? text[index + 2] : '\0';
+            
+            if ( numbersAndPurnachhedaAndSpace.indexOf(ch) != -1 )
+            {
+              syllable += ch;
+              continue ;
+            }
+
+            // Append current character to syllable
+            syllable += ch;
+
+            // Check if the next character is a maatraa
+            if (maatraas.includes(nextChar)) {
+                syllable += nextChar;
+                index++;
+                // Special case: multiple maatraas, e.g., କିଁଆ
+                if (maatraas.includes(nextToNextChar)) {
+                    syllable += nextToNextChar;
+                    index++;
+                }
+                isEnd = true;
+            } else if (nextChar === '\u200D' && nextToNextChar === '\u0B4D') {
+                // Handle Zero Width Non-Joiner (ZWNJ) followed by \u0B4D
+                // Case of ର‍୍ୟାକେଟ୍‌
+                syllable += nextChar;
+                index++;
+                syllable += nextToNextChar;
+                index++;
+                isEnd = false;
+            } else if (nextChar === '\u0B4D') {
+                // Handle consonant conjunction
+                syllable += nextChar;
+                index++;
+                // Handle cases where \u0B4D is the last character, e.g., ସ୍ବରୁପ୍
+                if (nextToNextChar === '\0') {
+                    syllable += '\u200C'; // Add Zero Width Joiner
+                    isEnd = true;
+                } else {
+                    isEnd = false;
+                }
+            } else {
+                isEnd = true;
+            }
+
+            if (isEnd) {
+                syllable += "</span>" ;
+                newstr += syllable;
+                syllable="<span id='t" + i++ + "'>" ;
+            }
+        }
+        return newstr;
+      }
+
+      function preProcessText(text) {
+        let newText = "";
+        let start = text.indexOf("<start>");
+        const end = text.indexOf("<end>");
+        const endText = text.substring(end + "<end>".length);
+        newText = text.substring(0,start) ;
+        start += "<start>".length ;
+        const textBetweenStartAndEnd = text.substring(start, end);
+        newText += makeSpanOfCharacters ( textBetweenStartAndEnd ) ;
+        newText += endText ;
+        newText =  newText.replace(/\n/g, "<br>");
+        return newText ;
+      }
+
+      var HINT = "Trace the poem's letters in order, from the first letter to the last.";
+
+      // remove everything drawn for the current selections (lines, circle/text highlights)
+      function clearVisuals() {
+        if (svgDoc) {
+          drawnLines.forEach(l => { try { l.remove(); } catch(e){} });
+          try { if (rubberLine) rubberLine.remove(); } catch(e){}
+        }
+        drawnLines = [];
+        rubberLine = null;
+        for (let i = 0; i < allCircles.length; i++) {
+          allCircles[i].style['stroke'] = "none";
+          allCircles[i].style['stroke-width'] = "0";
+          allCircles[i].style['stroke-opacity'] = "0";
+          allCircles[i].style['opacity'] = originalOpacities[i] || "0.0";
+          allCircles[i].style['fill'] = originalFills[i] || "";
+          allCircles[i].style['fill-opacity'] = "";
+        }
+        document.querySelectorAll('#bandhaText span[id^="t"]').forEach(function (sp) {
+          sp.style.backgroundColor = "";
+          sp.classList.remove('cv-blink-text');
+        });
+        allCircles.forEach(function (c) { c.classList.remove('cv-blink'); });
+      }
+
+      // red line between two circles, running from the edge of one to the edge of the other
+      // (so the letters inside the circles stay visible). Returns null if the circles touch.
+      function edgeLine(a, ra, b, rb) {
+        const dx = b.cx - a.cx, dy = b.cy - a.cy, d = Math.hypot(dx, dy);
+        if (d <= ra + rb) return null;
+        const ux = dx / d, uy = dy / d;
+        return [a.cx + ux * ra, a.cy + uy * ra, b.cx - ux * rb, b.cy - uy * rb];
+      }
+
+      // Rebuild the whole picture from `steps`; also the single place that keeps the
+      // derived state (lastSelectedIndex, nextExpected) and the status line in sync.
+      function redraw() {
+        clearVisuals();
+        const lit = [];   // the circle element each step lit (an earlier one if the spot was already lit)
+        for (let k = 0; k < steps.length; k++) {
+          const st = steps[k];
+          const wrong = st.idx < 0;
+          // Highlight ONE circle per location. The SVGs stack several circles on the same spot,
+          // and highlighting all of them made the ring and fill look darker in some bandhas.
+          let already = false, litBy = -1;
+          if (!wrong) {
+            for (let m = 0; m < k; m++) { if (sameLoc(steps[m].pi, st.pi)) { already = true; litBy = m; break; } }
+          }
+          const c = (pointCircles[st.pi] || [])[0];
+          lit[k] = already ? lit[litBy] : c;
+          if (c && !already) {
+            c.style['opacity'] = "1";
+            c.style['fill'] = wrong ? "#ff8c00" : "#00ff00";
+            c.style['fill-opacity'] = wrong ? "0.18" : "0.25";
+            c.style['stroke'] = wrong ? "#ff8c00" : "red";
+            c.style['stroke-opacity'] = "0.9";
+            // ring thickness relative to the circle, so it looks the same whatever the SVG's scale
+            c.style['stroke-width'] = String(Math.max(1.5, (visRad[st.pi] || 10) * 0.18));
+          }
+          if (!wrong) {
+            const text = document.getElementById("t" + st.idx);
+            if (text) text.style.backgroundColor = textHighlightColor;
+          }
+          if (k > 0 && svgDoc) {
+            const pr = steps[k - 1];
+            const e = edgeLine(pts[pr.pi], visRad[pr.pi], pts[st.pi], visRad[st.pi]);
+            if (e) {
+              const line = svgDoc.createElementNS('http://www.w3.org/2000/svg', 'line');
+              line.setAttribute('x1', e[0]); line.setAttribute('y1', e[1]);
+              line.setAttribute('x2', e[2]); line.setAttribute('y2', e[3]);
+              line.setAttribute('stroke', wrong ? '#ff8c00' : 'red');
+              line.setAttribute('stroke-width', '2');
+              line.setAttribute('stroke-linecap', 'round');
+              line.setAttribute('pointer-events', 'none');
+              svgDoc.documentElement.appendChild(line);
+              drawnLines.push(line);
+            }
+          }
+        }
+        // blink the position tapped last, so the user can find where they left off
+        if (steps.length && !patternDone) {
+          const lastEl = lit[steps.length - 1];
+          if (lastEl) lastEl.classList.add('cv-blink');
+          for (let k = steps.length - 1; k >= 0; k--) {
+            if (steps[k].idx >= 0) {
+              const t = document.getElementById("t" + steps[k].idx);
+              if (t) t.classList.add('cv-blink-text');
+              break;
+            }
+          }
+        }
+        lastSelectedIndex = steps.length ? steps[steps.length - 1].pi : null;
+        nextExpected = steps.filter(function (st) { return st.idx >= 0; }).length;
+        refreshStatus();
+      }
+
+      // forget all selections
+      function resetHighlights() {
+        steps = [];
+        patternDone = false;
+        redraw();
+      }
+
+      function wrongPending() {
+        return steps.length > 0 && steps[steps.length - 1].idx < 0;
+      }
+
+      // take back the last selection
+      function undoLast() {
+        if (patternDone || !steps.length) return;
+        const top = steps.pop();
+        // letters accepted together because they share one circle are undone together
+        if (top.idx >= 0) {
+          while (steps.length && steps[steps.length - 1].idx >= 0 && sameLoc(steps[steps.length - 1].pi, top.pi)) steps.pop();
+        }
+        redraw();
+      }
+
+      // ---- pattern validation -------------------------------------------------
+      function setStatus(msg, kind) {
+        const el = document.getElementById('patternStatus');
+        if (!el) return;
+        el.textContent = msg || '';
+        el.style.color = kind === 'success' ? '#198754' : (kind === 'error' ? '#dc3545' : '#6c757d');
+      }
+
+      // status line + Undo button state, derived from the current selections
+      function refreshStatus() {
+        if (patternDone) setStatus('\u2714 Success! Pattern verified.', 'success');
+        else if (wrongPending()) setStatus("Wrong letter. Press 'Undo' to take it back.", 'error');
+        else if (!steps.length) setStatus(HINT, 'info');
+        else setStatus('', 'info');
+        const u = document.getElementById('undoBtn');
+        if (u) u.disabled = !steps.length || patternDone;
+      }
+
+      // whole poem traced in order. Hook your own "captcha passed" logic in here.
+      function patternSuccess() {
+        patternDone = true;
+        // nothing left to find, so stop the blinking marker
+        allCircles.forEach(function (c) { c.classList.remove('cv-blink'); });
+        document.querySelectorAll('.cv-blink-text').forEach(function (e) { e.classList.remove('cv-blink-text'); });
+        refreshStatus();
+      }
+
+      function within(i, x, y) {
+        return !!pts[i] && Math.hypot(pts[i].cx - x, pts[i].cy - y) <= hitR[i];
+      }
+      // Two poem letters count as being at the same place if their points are very close
+      // (the same letter is sometimes drawn with a circle a few units off): within 40% of the circle radius.
+      function sameLoc(i, j) {
+        if (!pts[i] || !pts[j]) return false;
+        const tol = Math.max(1, 0.4 * Math.min(visRad[i] || 10, visRad[j] || 10));
+        return Math.hypot(pts[i].cx - pts[j].cx, pts[i].cy - pts[j].cy) <= tol;
+      }
+
+      // Called with the pointer position (SVG coords).
+      //  - on the location of the expected next letter -> accepted
+      //  - dragging over anything else                 -> ignored (just passing over)
+      //  - TAPPING (or lifting the finger on) another letter's circle -> shown as a WRONG
+      //    selection (orange); nothing more is accepted until the user presses Undo.
+      //    Touching the circle just selected, or empty space, is ignored.
+      // returns 'ok' | 'ignored' | 'wrong' | 'blocked' | 'done'
+      function tryPick(x, y, isTap) {
+        if (patternDone || nextExpected >= totalLetters) return 'done';
+        if (wrongPending()) return 'blocked';
+        if (within(nextExpected, x, y)) {
+          do {
+            steps.push({ pi: nextExpected, idx: nextExpected });
+            nextExpected++;
+            // consecutive letters drawn on the same circle are accepted together
+          } while (nextExpected < totalLetters && sameLoc(nextExpected - 1, nextExpected));
+          redraw();
+          if (nextExpected >= totalLetters) { patternSuccess(); return 'done'; }
+          return 'ok';
+        }
+        if (!isTap) return 'ignored';
+        if (lastSelectedIndex !== null && within(lastSelectedIndex, x, y)) return 'ignored';
+        for (let i = 0; i < pts.length; i++) {
+          if (within(i, x, y)) {
+            steps.push({ pi: i, idx: -1 });
+            redraw();
+            return 'wrong';
+          }
+        }
+        return 'ignored';
+      }
+
+      // Per poem letter: the SVG circle(s) at its location, the visible radius, and a hit radius
+      // = half the distance to the nearest *different* location (so neighbouring hit areas never
+      // overlap), capped by the circle's own radius.
+      function preparePoints(svg) {
+        hitR = []; pointCircles = []; visRad = [];
+        const cnum = function (c, k) { return parseFloat(c.getAttribute(k)); };
+
+        // pass 1: circles at each point, and the visible radius
+        const matches = [];
+        for (let i = 0; i < pts.length; i++) {
+          let match = allCircles.filter(function (c) {
+            const r = cnum(c, 'r') || 10;
+            return Math.hypot(cnum(c, 'cx') - pts[i].cx, cnum(c, 'cy') - pts[i].cy) <= Math.max(1, 0.4 * r);
+          });
+          if (!match.length) {   // fall back to the nearest SVG circle within a few units
+            let best = null, bd = 4;
+            allCircles.forEach(function (c) {
+              const d = Math.hypot(cnum(c, 'cx') - pts[i].cx, cnum(c, 'cy') - pts[i].cy);
+              if (d < bd) { bd = d; best = c; }
+            });
+            if (best) match = [best];
+          }
+          match.sort(function (a, b) { return cnum(b, 'r') - cnum(a, 'r'); });
+          matches[i] = match;
+          const rv = match.length ? cnum(match[0], 'r') : 0;
+          visRad[i] = rv > 0 ? rv : 0;
+        }
+
+        // pass 2: hit radii (need all radii, because "same place" depends on them)
+        for (let i = 0; i < pts.length; i++) {
+          let nn = Infinity;
+          for (let j = 0; j < pts.length; j++) {
+            if (j === i || sameLoc(i, j)) continue;
+            const d = Math.hypot(pts[i].cx - pts[j].cx, pts[i].cy - pts[j].cy);
+            if (d < nn) nn = d;
+          }
+          let h = isFinite(nn) ? nn * 0.5 : 10;
+          if (visRad[i] > 0) h = Math.min(h, visRad[i] * 1.2);
+          hitR[i] = h;
+          let match = matches[i];
+          if (!match.length) {   // no circle in the SVG for this letter: make one
+            const c = svgDoc.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            c.setAttribute('cx', pts[i].cx); c.setAttribute('cy', pts[i].cy);
+            c.setAttribute('r', h); c.setAttribute('fill', 'red'); c.setAttribute('opacity', '0');
+            c.setAttribute('pointer-events', 'none');
+            svg.appendChild(c);
+            allCircles.push(c); originalOpacities.push("0.0"); originalFills.push("");
+            match = [c];
+          }
+          if (!(visRad[i] > 0)) visRad[i] = h;
+          pointCircles[i] = match;
+        }
+      }
+
+      function attachSvgClickHandler(objectEl) {
+        try {
+          const svg = svgDoc.documentElement;
+          if (!svgDoc.getElementById('cvBlinkStyle')) {
+            const st = svgDoc.createElementNS('http://www.w3.org/2000/svg', 'style');
+            st.setAttribute('id', 'cvBlinkStyle');
+            st.textContent = '@keyframes cvBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } } ' +
+                             '.cv-blink { animation: cvBlink 1s ease-in-out infinite; }';
+            svg.appendChild(st);
+          }
+          svg.style.pointerEvents = 'auto';
+          svg.style.touchAction = 'none';     // stop the browser scrolling/panning while drawing
+          svg.style.userSelect = 'none';
+          objectEl.style.touchAction = 'none';
+
+          let dragging = false, activeId = null, prev = null;
+          const stepSize = Math.max(1, Math.min.apply(null, hitR.concat([4])) / 2);
+
+          function toSvg(evt) {
+            const pt = svg.createSVGPoint();
+            pt.x = evt.clientX; pt.y = evt.clientY;
+            const l = pt.matrixTransform(svg.getScreenCTM().inverse());
+            return { x: l.x, y: l.y };
+          }
+
+          // Walk along the straight path prev -> cur in small steps so that a fast
+          // drag cannot skip over letters.
+          function sweep(from, to) {
+            const dist = Math.hypot(to.x - from.x, to.y - from.y);
+            const steps = Math.max(1, Math.ceil(dist / stepSize));
+            for (let k = 1; k <= steps; k++) {
+              const x = from.x + (to.x - from.x) * k / steps;
+              const y = from.y + (to.y - from.y) * k / steps;
+              if (tryPick(x, y, false) === 'done') return;
+            }
+          }
+
+          function removeRubber() {
+            try { if (rubberLine) rubberLine.remove(); } catch (e) {}
+            rubberLine = null;
+          }
+
+          // live line from the last selected letter to the current pointer position
+          function updateRubber(loc) {
+            if (lastSelectedIndex === null || !pts[lastSelectedIndex]) { removeRubber(); return; }
+            if (!rubberLine) {
+              rubberLine = svgDoc.createElementNS('http://www.w3.org/2000/svg', 'line');
+              rubberLine.setAttribute('stroke', 'red');
+              rubberLine.setAttribute('stroke-width', '2');
+              rubberLine.setAttribute('stroke-linecap', 'round');
+              rubberLine.setAttribute('stroke-opacity', '0.5');
+              rubberLine.setAttribute('pointer-events', 'none');
+              svg.appendChild(rubberLine);
+            }
+            const a = pts[lastSelectedIndex], ra = visRad[lastSelectedIndex];
+            const dx = loc.x - a.cx, dy = loc.y - a.cy, d = Math.hypot(dx, dy);
+            if (d <= ra) { rubberLine.setAttribute('visibility', 'hidden'); return; }  // still inside the circle
+            rubberLine.setAttribute('visibility', 'visible');
+            rubberLine.setAttribute('x1', a.cx + dx / d * ra);
+            rubberLine.setAttribute('y1', a.cy + dy / d * ra);
+            rubberLine.setAttribute('x2', loc.x);
+            rubberLine.setAttribute('y2', loc.y);
+          }
+
+          function stopDrag() {
+            if (!dragging) return;
+            dragging = false;
+            try { svg.releasePointerCapture(activeId); } catch (e) {}
+            activeId = null;
+            removeRubber();
+          }
+
+          svg.addEventListener('pointerdown', function (evt) {
+            if (dragging) return;
+            evt.preventDefault();
+            dragging = true;
+            activeId = evt.pointerId;
+            try { svg.setPointerCapture(activeId); } catch (e) {}
+            const loc = toSvg(evt);
+            prev = loc;
+            const res = tryPick(loc.x, loc.y, true);
+            if (res === 'wrong' || res === 'blocked' || res === 'done') { stopDrag(); return; }
+            updateRubber(loc);
+          });
+
+          svg.addEventListener('pointermove', function (evt) {
+            if (!dragging || evt.pointerId !== activeId) return;
+            evt.preventDefault();
+            // use every buffered sample so the path stays smooth on fast moves
+            const events = (evt.getCoalescedEvents && evt.getCoalescedEvents().length)
+              ? evt.getCoalescedEvents() : [evt];
+            for (let k = 0; k < events.length; k++) {
+              const loc = toSvg(events[k]);
+              sweep(prev, loc);
+              prev = loc;
+              if (patternDone) { stopDrag(); return; }
+            }
+            updateRubber(prev);
+          });
+
+          function endDrag(evt) {
+            if (!dragging || evt.pointerId !== activeId) return;
+            stopDrag();
+          }
+          // lifting the finger on a wrong letter counts as selecting it
+          svg.addEventListener('pointerup', function (evt) {
+            if (dragging && evt.pointerId === activeId) {
+              const loc = toSvg(evt);
+              tryPick(loc.x, loc.y, true);
+            }
+            endDrag(evt);
+          });
+          svg.addEventListener('pointercancel', endDrag);
+
+        } catch (err) {
+          console.error('attachSvgClickHandler failed', err);
+        }
+      }
+
+      function loadBandha(bandhaIndex) {
+        console.log("loading Bandha " + bandhaIndex) ;
+        currentStep = 0;
+        circles = [];
+        allCircles = [];
+        pointCircles = [];
+        originalOpacities = [];
+        originalFills = [];
+        pts = bandhas.entries[bandhaIndex].points || [];
+
+        document.getElementById("bandhaName").innerHTML = bandhas.entries[bandhaIndex].name ;
+        document.getElementById("bandhaText").innerHTML = preProcessText(bandhas.entries[bandhaIndex].text) ;
+        const spanCount = document.querySelectorAll('#bandhaText span[id^="t"]').length;
+        totalLetters = Math.min(spanCount, pts.length);
+        if (spanCount !== pts.length) console.warn('Bandha "' + bandhas.entries[bandhaIndex].name + '": ' + spanCount + ' poem letters but ' + pts.length + ' points in JSON');
+        steps = [];
+        nextExpected = 0;
+        patternDone = false;
+        refreshStatus();
+        
+        const bandha = document.getElementById("bandhaImage");
+        bandha.onload = e => {
+          console.log('SVG loaded');
+          try {  
+            svgDoc = bandha.contentDocument;
+            circles = svgDoc.getElementsByTagName("circle");
+            allCircles = Array.prototype.slice.call(circles);
+            for (let i = 0; i < allCircles.length; i++) {
+              originalOpacities[i] = allCircles[i].getAttribute("opacity") || "0.0";
+              originalFills[i] = allCircles[i].style['fill'] || "";
+            }
+            preparePoints(svgDoc.documentElement);
+            resetHighlights();
+
+            // attach click handler to svg so user selects points
+            attachSvgClickHandler(bandha);
+
+          } catch(err) {
+            console.log('but cant access the document.');
+            console.error(err);
+          }
+        }
+        
+        // point to svg file
+        bandha.data = "assets/svg/" + bandhas.entries[bandhaIndex].image ;
+      }
+
+      async function loadJSON() {
+        const response = await fetch("assets/chitrakavya-bandhodaya.json");
+        bandhas =  await response.json();
+        totalPages = bandhas.entries.length ;
+        currLoadedBandhaIndex = 0 ;
+        // initialize page labels
+        pageLinks[1].innerHTML = bandhas.entries[page1].name;
+        pageLinks[2].innerHTML = bandhas.entries[page2].name;
+        pageLinks[3].innerHTML = bandhas.entries[page3].name;
+        enableDisablePrevNext();
+        loadBandha(currLoadedBandhaIndex) ; // load first bandha but DO NOT auto-start any animation
+      }
+      document.getElementById('resetBtn').addEventListener('click', resetHighlights);
+      document.getElementById('undoBtn').addEventListener('click', undoLast);
+
+      loadJSON() ;
+
+    </script>
+  </body>
+</html>
