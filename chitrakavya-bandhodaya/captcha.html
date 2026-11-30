@@ -10,6 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Oriya:wght@400;700&family=Noto+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
     <link href="css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="css/jquery.mobile-1.4.5.min.css" />
     <style>
@@ -201,6 +202,29 @@
           opacity: 0.45;
       }
 
+      /* ---- Language switch and Odia typography ---- */
+      .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+      .lang-select {
+          font-size: 14px; padding: 4px 8px; cursor: pointer;
+          color: var(--brand); background: #fff;
+          border: 1px solid var(--brand); border-radius: 0.25rem;
+      }
+      .lang-select:focus { outline: none; box-shadow: 0 0 0 0.2rem rgba(122, 15, 16, 0.25); }
+      .closing { text-align: center; font-style: italic; margin: 1.5em 0; }
+      /* One typeface for the whole page in both languages: Noto Sans Oriya for Odia letters,
+         Noto Sans (same design family) for Latin letters. */
+      :root { --app-font: 'Noto Sans Oriya', 'Noto Sans', sans-serif; }
+      body, body * { font-family: var(--app-font) !important; }
+      /* the ornamental title keeps its logo-style lettering in English */
+      body .brand-name, body .brand-sub {
+          font-family: 'Playfair Display', Georgia, 'Times New Roman', serif !important;
+      }
+      body.lang-or .brand-name, body.lang-or .brand-sub {
+          font-family: var(--app-font) !important; font-variant: normal; font-style: normal;
+          font-weight: 700; letter-spacing: 0;
+      }
+      body.lang-or .head.tagline, body.lang-or .closing { font-style: normal; }
+
     </style>
     <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" crossorigin="anonymous"></script>
     <script>window.jQuery || document.write('<script src="../../assets/js/vendor/jquery-slim.min.js"><\/script>')</script>
@@ -217,12 +241,18 @@
           </a>
           <div class="header-text">
             <h3 class="head english brand-title">
-              <span class="brand-name">Chitrakavya</span>
-              <span class="brand-sub">— Verses of Wonder</span>
+              <span class="brand-name" data-i18n="header.brandName"></span>
+              <span class="brand-sub" data-i18n="header.brandSub"></span>
             </h3>
-            <h1 class="head tagline">Honouring the legacy of Odia poets: Kavi Samrat Upendra Bhanja, Brajaraja Singhdeo, Dwija Satyabadee, and many more</h1>
+            <h1 class="head tagline" data-i18n="header.tagline"></h1>
           </div>
-          <a href="#helppage" data-ajax="false" data-rel="dialog" data-transition="pop" class="ui-btn header-btn ui-corner-all">About</a>
+          <div class="header-actions">
+            <select id="languageSelect" class="lang-select" data-role="none" aria-label="Language" title="Language">
+              <option value="en">English</option>
+              <option value="or">ଓଡ଼ିଆ</option>
+            </select>
+            <a href="#helppage" data-ajax="false" data-rel="dialog" data-transition="pop" class="ui-btn header-btn ui-corner-all" data-i18n="buttons.about"></a>
+          </div>
       </header>
 
       <main class="content">
@@ -236,8 +266,8 @@
       </main>
       <div id="patternBar" style="display:flex; align-items:center; justify-content:center; gap:12px; padding:8px 0; min-height:48px;">
         <span id="patternStatus" role="status" aria-live="polite" style="font-weight:bold;"></span>
-        <button type="button" id="undoBtn" data-role="none" class="btn btn-outline-secondary btn-sm" disabled>Undo</button>
-        <button type="button" id="resetBtn" data-role="none" class="btn btn-secondary btn-sm">Reset</button>
+        <button type="button" id="undoBtn" data-role="none" class="btn btn-outline-secondary btn-sm" disabled data-i18n="buttons.undo"></button>
+        <button type="button" id="resetBtn" data-role="none" class="btn btn-secondary btn-sm" data-i18n="buttons.reset"></button>
       </div>
       <footer style="border-top: 1px solid rgba(0,0,0,.1); padding: 10px 0;">
           <ul class="pagination justify-content-center" >
@@ -267,53 +297,195 @@
           </a>
           <div class="header-text">
             <h3 class="head english brand-title">
-              <span class="brand-sub">About</span>
-              <span class="brand-name">Chitrakavya</span>
-              <span class="brand-sub">— Verses of Wonder</span>
+              <span class="brand-sub" data-i18n="about.pagePrefix"></span>
+              <span class="brand-name" data-i18n="header.brandName"></span>
+              <span class="brand-sub" data-i18n="header.brandSub"></span>
+              <span class="brand-sub" data-i18n="about.pageSuffix"></span>
             </h3>
             <!-- <h2 class="head odia">କବି ସମ୍ରାଟ୍‌ ଉପେନ୍ଦ୍ର ଭଞ୍ଜ କୃତ ଚିତ୍ରକାବ୍ୟ ବନ୍ଧୋଦୟ ବିଷୟରେ</h2> -->
           </div>
-          <a href="#mainpage" id="backBtn2" data-ajax="false" data-rel="back" class="ui-btn header-btn ui-corner-all">Back</a>
+          <a href="#mainpage" id="backBtn2" data-ajax="false" data-rel="back" class="ui-btn header-btn ui-corner-all" data-i18n="buttons.back"></a>
       </header>
 
       <main style="text-align: left; padding: 1em; max-width: 760px; margin: 0 auto; line-height: 1.6;">
 
-        <h4>Honouring the legacy of Odia poets</h4>
-        <p>Odia literature has a rare tradition called <em>chitrakavya</em>, or pictorial poetry, in which a poem is written into a picture so that the verse itself takes the shape of an object. In a <em>bandha</em>, the lines are fitted into a pattern and the letters together form a design. Each bandha is a poem and a puzzle in one, and its pattern is often hidden in plain sight.</p>
-        <p>This app honours the poets who made this art form: Kavi Samrat Upendra Bhanja, Brajaraja Singhdeo, Dwija Satyabadee, and the many others who made the Odia language a medium for wonder. The bandhas shown here are drawn from Kavi Samrat Upendra Bhanja&rsquo;s <em>Chitrakavya Bandhodaya</em>.</p>
+        <h4 data-i18n="about.h1"></h4>
+        <p data-i18n-html="about.p1"></p>
+        <p data-i18n-html="about.p2"></p>
 
-        <h4>The riddle</h4>
-        <p>Every picture hides a poem, and every poem hides a path. The path begins at the first letter of the verse and visits each letter in turn. Only one route through the letters is the true one, and your task is to trace it.</p>
+        <h4 data-i18n="about.h2"></h4>
+        <p data-i18n-html="about.p3"></p>
 
-        <h4>How to play</h4>
+        <h4 data-i18n="about.h3"></h4>
         <ol>
-          <li><strong>Choose a bandha</strong> from the page selector at the bottom of the screen.</li>
-          <li><strong>Start with the first letter</strong> of the poem. Touch it in the picture, and it lights up in the picture and in the verse beside it.</li>
-          <li><strong>Follow the poem letter by letter.</strong> Tap each letter in turn, or drag your finger from one to the next. A red line joins the letters you have visited.</li>
-          <li><strong>Take care with the order.</strong> Letters you merely pass over while dragging are not counted, but a letter you touch out of turn is marked in orange.</li>
-          <li><strong>Made a mistake?</strong> Press <em>Undo</em> to take back the last letter, or <em>Reset</em> to begin again.</li>
-          <li><strong>Reach the last letter</strong> of the verse in the correct order, and the riddle is solved.</li>
+          <li data-i18n-html="about.step1"></li>
+          <li data-i18n-html="about.step2"></li>
+          <li data-i18n-html="about.step3"></li>
+          <li data-i18n-html="about.step4"></li>
+          <li data-i18n-html="about.step5"></li>
+          <li data-i18n-html="about.step6"></li>
         </ol>
 
-        <h4>A word on the letters</h4>
-        <p>The same letter can appear more than once in a verse, and the picture may use one spot for several of them. Always follow the order of the poem, not the look of the picture, and the path will lead you through.</p>
+        <h4 data-i18n="about.h4"></h4>
+        <p data-i18n-html="about.p4"></p>
 
-        <h4>Letters that stand in for one another</h4>
-        <p>In the poetic construction of a bandha, certain letters may be used in place of one another, so the letter you find in the picture is not always identical to the one in the verse. Keep these equivalences in mind as you trace:</p>
+        <h4 data-i18n="about.h5"></h4>
+        <p data-i18n-html="about.p5"></p>
         <ul>
-          <li>The sibilants <strong>ସ</strong> (sa), <strong>ଶ</strong> (&#347;a) and <strong>ଷ</strong> (&#7779;a) may be used interchangeably.</li>
-          <li><strong>ଜ</strong> (ja) and <strong>ଯ</strong> (ya) may be used interchangeably.</li>
-          <li>A conjunct may be treated as the letter it contains. For example, <strong>ତ</strong> (ta), <strong>ନ୍ତ</strong> (nta) and <strong>ନ୍ତୋ</strong> (nto) may all be treated as the same.</li>
+          <li data-i18n-html="about.eq1"></li>
+          <li data-i18n-html="about.eq2"></li>
+          <li data-i18n-html="about.eq3"></li>
         </ul>
 
-        <p style="text-align: center; font-style: italic; margin: 1.5em 0;">Trace the verse. Find the path. Rediscover the wonder.</p>
+        <p class="closing" data-i18n="about.closing"></p>
 
         <hr>
-        <p class="copyright">&copy; Developed by: Dr. Swarupananda Bissoyi (swarupananda@gmail.com)</p>
+        <p class="copyright" data-i18n-html="about.copyright"></p>
       </main>
     </div>
     
     <script>
+      // ===================== Multilingual support =====================
+      // One dictionary holds all user-facing text. To add a language, add a key (for example "hi")
+      // with the same structure as "en", and one <option> to #languageSelect.
+      const translations = {
+        "en": {
+          "meta": {
+            "title": "Chitrakavya — Verses of Wonder"
+          },
+          "header": {
+            "brandName": "Chitrakavya",
+            "brandSub": "— Verses of Wonder",
+            "tagline": "Honouring the legacy of Odia poets: Kavi Samrat Upendra Bhanja, Brajaraja Singhdeo, Dwija Satyabadee, and many more",
+            "languageLabel": "Language"
+          },
+          "buttons": {
+            "about": "About",
+            "back": "Back",
+            "undo": "Undo",
+            "reset": "Reset"
+          },
+          "status": {
+            "hint": "Trace the poem's letters in order, from the first letter to the last.",
+            "wrong": "Wrong letter. Press 'Undo' to take it back.",
+            "success": "✔ Success! Pattern verified."
+          },
+          "about": {
+            "pagePrefix": "About",
+            "pageSuffix": "",
+            "h1": "Honouring the legacy of Odia poets",
+            "p1": "Odia literature has a rare tradition called <em>chitrakavya</em>, or pictorial poetry, in which a poem is written into a picture so that the verse itself takes the shape of an object. In a <em>bandha</em>, the letters are fitted into a pattern. Each bandha is a poem and a puzzle in one, and its pattern is often hidden in plain sight.",
+            "p2": "This app honours the poets who made this art form: Kavi Samrat Upendra Bhanja, Brajaraja Singhdeo, Dwija Satyabadee, and the many others whose contributions made the Odia language a classical language. The bandhas shown here are drawn from Kavi Samrat Upendra Bhanja&rsquo;s <em>Chitrakavya Bandhodaya</em>.",
+            "h2": "The riddle",
+            "p3": "Every picture hides a poem, and every poem hides a path. The path begins at the first letter of the verse and visits each letter in turn. Only one route through the letters is the true one, and your task is to trace it.",
+            "h3": "How to play",
+            "step1": "<strong>Choose a bandha</strong> from the page selector at the bottom of the screen.",
+            "step2": "<strong>Identify the first letter of the poem and start with it</strong>. Touch it in the picture, and it lights up in the picture and in the verse beside it.",
+            "step3": "<strong>Follow the poem letter by letter.</strong> Tap each letter in turn, or drag your finger from one to the next. A red line joins the letters you have visited.",
+            "step4": "<strong>Take care with the order.</strong> Letters you merely pass over while dragging are not counted, but a letter you touch out of turn is marked in orange.",
+            "step5": "<strong>Made a mistake?</strong> Press <em>Undo</em> to take back the last letter, or <em>Reset</em> to begin again.",
+            "step6": "<strong>Reach the prescribed last letter</strong> of the verse in the correct order, and the riddle is solved.",
+            "h4": "A word on the letters",
+            "p4": "The same letter can appear more than once in a verse, and the picture may use one spot for several of them. Always follow the order of the poem, not the look of the picture, and the path will lead you through.",
+            "h5": "Letters that stand in for one another",
+            "p5": "In the poetic construction of a bandha, certain letters may be used in place of one another, so the letter you find in the picture is not always identical to the one in the verse. Keep these equivalences in mind as you trace. Few examples below:",
+            "eq1": "The sibilants <strong>ସ</strong> (sa), <strong>ଶ</strong> (&#347;a) and <strong>ଷ</strong> (&#7779;a) may be used interchangeably.",
+            "eq2": "<strong>ଜ</strong> (ja) and <strong>ଯ</strong> (ya) may be used interchangeably.",
+            "eq3": "A conjunct may be treated as the letter it contains. For example, <strong>ତ</strong> (ta), <strong>ନ୍ତ</strong> (nta) and <strong>ନ୍ତୋ</strong> (nto) may all be treated as the same.",
+            "closing": "Trace the verse. Find the path. Rediscover the wonder.",
+            "copyright": "&copy; Developed by: Dr. Swarupananda Bissoyi (swarupananda@gmail.com)"
+          }
+        },
+        "or": {
+          "meta": {
+            "title": "ଚିତ୍ରକାବ୍ୟ — ବିସ୍ମୟର ପଦାବଳୀ"
+          },
+          "header": {
+            "brandName": "ଚିତ୍ରକାବ୍ୟ",
+            "brandSub": "— ବିସ୍ମୟର ପଦାବଳୀ",
+            "tagline": "କବି ସମ୍ରାଟ ଉପେନ୍ଦ୍ର ଭଞ୍ଜ, ବ୍ରଜରାଜ ସିଂହଦେଓ, ଦ୍ୱିଜ ସତ୍ୟବାଦୀ ଓ ଆହୁରି ଅନେକ ଓଡ଼ିଆ କବିମାନଙ୍କ ଐତିହ୍ୟକୁ ଶ୍ରଦ୍ଧାଞ୍ଜଳି",
+            "languageLabel": "ଭାଷା"
+          },
+          "buttons": {
+            "about": "ବିଷୟରେ",
+            "back": "ପଛକୁ",
+            "undo": "ଫେରାନ୍ତୁ",
+            "reset": "ପୁନଃ ଆରମ୍ଭ"
+          },
+          "status": {
+            "hint": "କବିତାର ଅକ୍ଷରଗୁଡ଼ିକୁ ପ୍ରଥମରୁ ଶେଷ ଅକ୍ଷର ପର୍ଯ୍ୟନ୍ତ କ୍ରମରେ ଅନୁସରଣ କରନ୍ତୁ ।",
+            "wrong": "ଭୁଲ ଅକ୍ଷର । ଏହାକୁ ଫେରାଇବାକୁ 'ଫେରାନ୍ତୁ' ଦବାନ୍ତୁ ।",
+            "success": "✔ ସଫଳ! ପ୍ୟାଟର୍ନ ସତ୍ୟାପିତ ହେଲା ।"
+          },
+          "about": {
+            "pagePrefix": "",
+            "pageSuffix": "ବିଷୟରେ",
+            "h1": "ଓଡ଼ିଆ କବିମାନଙ୍କ ଐତିହ୍ୟକୁ ସମ୍ମାନ",
+            "p1": "ଓଡ଼ିଆ ସାହିତ୍ୟରେ <em>ଚିତ୍ରକାବ୍ୟ</em> ନାମରେ ଏକ ବିରଳ ଅଳଙ୍କାର ଅଛି, ଯେଉଁଥିରେ କାବ୍ୟକୁ ଏକ ଚିତ୍ର ଭିତରେ ଏପରି ଲେଖାଯାଏ ଯେ କାବ୍ୟ ନିଜେ ଏକ ବସ୍ତୁର ଆକାର ନିଏ । ଏହାକୁ ବନ୍ଧକାବ୍ୟ ମଧ୍ୟ କୁହାଯଏ । <em>ବନ୍ଧ</em>ରେ ଅକ୍ଷର ଗୁଡ଼ିକ ଏକ ଆକୃତି ଭିତରେ ସଜାଯାଇଥାଏ । ପ୍ରତ୍ୟେକ ବନ୍ଧ ଏକାଧାରରେ ଏକ କାବ୍ୟ ଓ ଏକ ପ୍ରହେଳିକା, ଏବଂ ଏହାର ନକ୍ସା ହଠାତ୍‌ ଦେଖୁ ଦେଖୁ ଜଣା ପଡ଼େ ନାହିଁ ।",
+            "p2": "ଏହି ଆପ୍ ସେହି ଯଶସ୍ୱୀ କବିମାନଙ୍କୁ ସମ୍ମାନ ଜଣାଉଛି, ଯଥା କବି ସମ୍ରାଟ ଉପେନ୍ଦ୍ର ଭଞ୍ଜ, ବ୍ରଜରାଜ ସିଂହଦେଓ, ଦ୍ୱିଜ ସତ୍ୟବାଦୀ ଏବଂ ଆହୁରି ଅନେକ ଯେଉଁମାନେ ଏହି କଳାକୁ ଗଢ଼ିଥିଲେ ଏବଂ ଯେଉଁମାନଙ୍କ ଅବଦାନ ଓଡ଼ିଆ ଭାଷାକୁ ଏକ ଶାସ୍ତ୍ରୀୟ ଭାଷାର ମାନ୍ୟତା ଦେଇଛି । ଏଠାରେ ଦିଆଯାଇଥିବା ବନ୍ଧଗୁଡ଼ିକ କବି ସମ୍ରାଟ ଉପେନ୍ଦ୍ର ଭଞ୍ଜଙ୍କ <em>ଚିତ୍ରକାବ୍ୟ ବନ୍ଧୋଦୟ</em>ରୁ ନିଆଯାଇଛି ।",
+            "h2": "ପ୍ରହେଳିକା",
+            "p3": "ପ୍ରତ୍ୟେକ ଚିତ୍ରରେ ଏକ କାବ୍ୟ ସନ୍ନିତ ହୋଇଛି, ଆଉ ପ୍ରତ୍ୟେକ କାବ୍ୟରେ ଏକ ପଥ ସନ୍ନିତ ହୋଇଛି । ସେହି ପଥ ପଦ୍ୟର ପ୍ରଥମ ଅକ୍ଷରରୁ ଆରମ୍ଭ ହୋଇ ପ୍ରତ୍ୟେକ ଅକ୍ଷରକୁ କ୍ରମାନୁସାରେ ଛୁଏଁ । ଅକ୍ଷରମାନଙ୍କ ମଧ୍ୟରେ ଥିବା ପ୍ରକୃତ ପଥ କେବଳ ଗୋଟିଏ, ଏବଂ ତାହାକୁ ଅନୁସରଣ କରିବା ହିଁ ଆପଣଙ୍କ କାମ ।",
+            "h3": "କିପରି ଅନୁସରଣ କରିବେ",
+            "step1": "ସ୍କ୍ରିନ୍‌ର ତଳ ଭାଗରେ ଥିବା ପୃଷ୍ଠା ଚୟନକାରୀରୁ <strong>ଏକ ବନ୍ଧ ବାଛନ୍ତୁ</strong> ।",
+            "step2": "କାବ୍ୟର <strong>ପ୍ରଥମ ଅକ୍ଷର ଚିହ୍ନଟ କରନ୍ତୁ ଏବଂ ସେହି ଅକ୍ଷରରୁ ଆରମ୍ଭ କରନ୍ତୁ</strong> । ଚିତ୍ରରେ ଏହାକୁ ଛୁଇଁଲେ ଚିତ୍ରରେ ଏବଂ ପାଖରେ ଥିବା କାବ୍ୟରେ ତାହା ଉଜ୍ଜ୍ୱଳ ହୋଇଉଠେ ।",
+            "step3": "<strong>କାବ୍ୟକୁ ଅକ୍ଷର ଅକ୍ଷର କରି ଅନୁସରଣ କରନ୍ତୁ ।</strong> ପ୍ରତ୍ୟେକ ଅକ୍ଷରକୁ କ୍ରମରେ ଛୁଅନ୍ତୁ, ଅଥବା ଆଙ୍ଗୁଠି ଗୋଟିଏରୁ ଅନ୍ୟଟିକୁ ଟାଣି ନିଅନ୍ତୁ । ଆପଣ ଯେଉଁ ଅକ୍ଷରଗୁଡ଼ିକୁ ଛୁଇଁଛନ୍ତି, ସେଗୁଡ଼ିକୁ ଏକ ଲାଲ ରେଖା ଯୋଡ଼ିଥାଏ ।",
+            "step4": "<strong>କ୍ରମ ପ୍ରତି ଧ୍ୟାନ ଦିଅନ୍ତୁ ।</strong> ଟାଣିବା ବେଳେ କେବଳ ଉପର ଦେଇ ଗଲେ ଅକ୍ଷର ଗଣାଯାଏ ନାହିଁ, କିନ୍ତୁ କ୍ରମ ବାହାରେ ଛୁଇଁଥିବା ଅକ୍ଷର କମଳା ରଙ୍ଗରେ ଚିହ୍ନିତ ହୁଏ ।",
+            "step5": "<strong>ଯଦି ଭୁଲ ହୋଇଯାଏ,</strong>ତେବେ ଶେଷ ଅକ୍ଷରକୁ ଫେରାଇ ଆଣିବାକୁ <em>ଫେରାନ୍ତୁ</em> କ୍ଲିକ୍‌ କରନ୍ତୁ, କିମ୍ବା ନୂଆ କରି ଆରମ୍ଭ କରିବାକୁ <em>ପୁନଃ ଆରମ୍ଭ</em> କ୍ଲିକ୍‌ କରନ୍ତୁ ।",
+            "step6": "କାବ୍ୟର <strong>ନିର୍ଦ୍ଧାରିତ ଶେଷ ଅକ୍ଷରରେ</strong> ଠିକ୍ କ୍ରମରେ ପହଞ୍ଚିଲେ ପ୍ରହେଳିକା ସମାଧାନ ହୁଏ ।",
+            "h4": "ଅକ୍ଷର ବିଷୟରେ କିଛି କଥା",
+            "p4": "ଗୋଟିଏ ପଦ୍ୟରେ ଏକା ଅକ୍ଷର ଏକାଧିକ ଥର ଆସିପାରେ, ଏବଂ ଚିତ୍ରରେ ସେଗୁଡ଼ିକ ପାଇଁ ଗୋଟିଏ ସ୍ଥାନ ବ୍ୟବହୃତ ହୋଇପାରେ । ସର୍ବଦା କବିତାର କ୍ରମକୁ ଅନୁସରଣ କରନ୍ତୁ, ଚିତ୍ରର ରୂପକୁ ନୁହେଁ, ତେବେ ପଥ ଆପଣଙ୍କୁ ପାର କରାଇ ନେବ ।",
+            "h5": "ପରସ୍ପର ବଦଳରେ ବ୍ୟବହୃତ ଅକ୍ଷର",
+            "p5": "ବନ୍ଧର କାବ୍ୟ-ରଚନାରେ କେତେକ ଅକ୍ଷର ପରସ୍ପର ବଦଳରେ ବ୍ୟବହୃତ ହୋଇପାରେ, ତେଣୁ ଚିତ୍ରରେ ଆପଣ ଯେଉଁ ଅକ୍ଷର ଦେଖନ୍ତି ତାହା ସବୁବେଳେ ପଦ୍ୟର ଅକ୍ଷର ସହ ଠିକ୍ ସମାନ ନ ହୋଇପାରେ । ଅନୁସରଣ କରିବା ବେଳେ ଏହି ସମତୁଲ୍ୟତାକୁ ମନେ ରଖନ୍ତୁ । କିଛି ଉଦାହରଣ ନିମ୍ନରେ ଦିଆଗଲା:",
+            "eq1": "<strong>ସ</strong>, <strong>ଶ</strong> ଓ <strong>ଷ</strong> (ଊଷ୍ମ ବର୍ଣ୍ଣ) ପରସ୍ପର ବଦଳରେ ବ୍ୟବହୃତ ହୋଇପାରେ ।",
+            "eq2": "<strong>ଜ</strong> ଓ <strong>ଯ</strong> ପରସ୍ପର ବଦଳରେ ବ୍ୟବହୃତ ହୋଇପାରେ ।",
+            "eq3": "ଯୁକ୍ତାକ୍ଷରକୁ ତାହା ଭିତରେ ଥିବା ଅକ୍ଷର ସହ ସମାନ ଧରାଯାଇପାରେ । ଯେପରି, <strong>ତ</strong>, <strong>ନ୍ତ</strong> ଓ <strong>ନ୍ତୋ</strong> ସବୁଗୁଡ଼ିକୁ ସମାନ ଭାବେ ଗ୍ରହଣ କରାଯାଇପାରେ ।",
+            "closing": "ପଦ୍ୟକୁ ଅନୁସରଣ କରନ୍ତୁ । ପଥ ଖୋଜନ୍ତୁ । ବିସ୍ମୟକୁ ପୁନଃ ଆବିଷ୍କାର କରନ୍ତୁ ।",
+            "copyright": "&copy; ନିର୍ମାତା: ଡକ୍ଟର ସ୍ୱରୂପାନନ୍ଦ ବିଷୟୀ (swarupananda@gmail.com)"
+          }
+        }
+      };
+
+      var currentLang = 'en';
+
+      // t('about.p1') gives the text in the current language; falls back to English, then to the key
+      function t(path, lang) {
+        const look = function (l) {
+          let o = translations[l];
+          const parts = path.split('.');
+          for (let i = 0; i < parts.length && o; i++) o = o[parts[i]];
+          return (typeof o === 'string') ? o : null;
+        };
+        const v = look(lang || currentLang);
+        const en = look('en');
+        return v !== null ? v : (en !== null ? en : path);
+      }
+
+      // fills every element marked data-i18n (plain text) or data-i18n-html (text with <em>/<strong>)
+      function applyTranslations() {
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          el.textContent = t(el.getAttribute('data-i18n'));
+        });
+        document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
+          el.innerHTML = t(el.getAttribute('data-i18n-html'));
+        });
+        document.documentElement.lang = currentLang;
+        document.body.classList.toggle('lang-or', currentLang === 'or');
+        document.title = t('meta.title');
+        const sel = document.getElementById('languageSelect');
+        if (sel) {
+          sel.value = currentLang;
+          sel.setAttribute('aria-label', t('header.languageLabel'));
+          sel.setAttribute('title', t('header.languageLabel'));
+        }
+        if (typeof refreshStatus === 'function') refreshStatus();   // the status line is generated text
+      }
+
+      function setLanguage(lang) {
+        currentLang = translations[lang] ? lang : 'en';
+        try { localStorage.setItem('chitrakavyaLang', currentLang); } catch (e) {}
+        applyTranslations();
+      }
+
       // --- configuration ---
       var opacityValue = 0.2 ;
       var textHighlightColor = "yellow";
@@ -480,7 +652,6 @@
         return newText ;
       }
 
-      var HINT = "Trace the poem's letters in order, from the first letter to the last.";
 
       // remove everything drawn for the current selections (lines, circle/text highlights)
       function clearVisuals() {
@@ -565,8 +736,8 @@
           if (lastEl) lastEl.classList.add('cv-blink');
           for (let k = steps.length - 1; k >= 0; k--) {
             if (steps[k].idx >= 0) {
-              const t = document.getElementById("t" + steps[k].idx);
-              if (t) t.classList.add('cv-blink-text');
+              const tEl = document.getElementById("t" + steps[k].idx);
+              if (tEl) tEl.classList.add('cv-blink-text');
               break;
             }
           }
@@ -608,9 +779,9 @@
 
       // status line + Undo button state, derived from the current selections
       function refreshStatus() {
-        if (patternDone) setStatus('\u2714 Success! Pattern verified.', 'success');
-        else if (wrongPending()) setStatus("Wrong letter. Press 'Undo' to take it back.", 'error');
-        else if (!steps.length) setStatus(HINT, 'info');
+        if (patternDone) setStatus(t('status.success'), 'success');
+        else if (wrongPending()) setStatus(t('status.wrong'), 'error');
+        else if (!steps.length) setStatus(t('status.hint'), 'info');
         else setStatus('', 'info');
         const u = document.getElementById('undoBtn');
         if (u) u.disabled = !steps.length || patternDone;
@@ -902,6 +1073,11 @@
       }
       document.getElementById('resetBtn').addEventListener('click', resetHighlights);
       document.getElementById('undoBtn').addEventListener('click', undoLast);
+
+      document.getElementById('languageSelect').addEventListener('change', function (e) { setLanguage(e.target.value); });
+      var savedLang = null;
+      try { savedLang = localStorage.getItem('chitrakavyaLang'); } catch (e) {}
+      setLanguage(savedLang && translations[savedLang] ? savedLang : 'en');
 
       loadJSON() ;
 
