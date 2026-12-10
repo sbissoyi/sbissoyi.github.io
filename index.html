@@ -1,2 +1,694 @@
-"Hello from Swarup" 
-Hello from Swarup
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Swarupananda Bissoyi</title>
+<meta name="description" content="Assistant Professor, Dept. of Computer Application, MSCB University. Researching Odia language NLP, digital humanities and recommender systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #EDE6D3;
+    --bg-raised: #F5F0E2;
+    --ink: #1C1A16;
+    --body: #3A2E22;
+    --accent: #7A1F1F;
+    --rule: #9C8B6A;
+    --rule-soft: #C9BC9C;
+    font-size: 16px;
+  }
+  :root:not([data-theme="light"]) {
+    @media (prefers-color-scheme: dark) {
+      --bg: #1B1712;
+      --bg-raised: #23201A;
+      --ink: #EFE7D4;
+      --body: #D9CDB2;
+      --accent: #D07B62;
+      --rule: #6E5F44;
+      --rule-soft: #4A4032;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1B1712;
+    --bg-raised: #23201A;
+    --ink: #EFE7D4;
+    --body: #D9CDB2;
+    --accent: #D07B62;
+    --rule: #6E5F44;
+    --rule-soft: #4A4032;
+  }
+  * { box-sizing: border-box; }
+  html {
+    scroll-padding-top: env(safe-area-inset-top, 0px);
+  }
+  html, body { height: auto; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--body);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    transition: background .3s ease, color .3s ease;
+  }
+  h1, h2, h3 {
+    font-family: 'Newsreader', Georgia, serif;
+    color: var(--ink);
+    font-weight: 500;
+    margin: 0;
+  }
+  a { color: var(--accent); text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+  a:hover { text-decoration-thickness: 2px; }
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 2.25rem 1.5rem 3rem;
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 1.5rem 1rem 2.5rem; }
+  }
+
+  /* theme toggle */
+  .theme-toggle {
+    position: fixed;
+    top: calc(env(safe-area-inset-top, 0px) + 1.1rem);
+    right: 1.25rem;
+    background: none;
+    border: 1px solid var(--rule-soft);
+    color: var(--body);
+    border-radius: 999px;
+    width: 2rem;
+    height: 2rem;
+    font-size: 1rem;
+    cursor: pointer;
+    z-index: 10;
+  }
+  .theme-toggle:focus-visible, a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  /* bandha motif — an original geometric pattern in the spirit of Chitrakavya's
+     bound-verse grids, not a reproduction of any specific manuscript */
+  .bandha-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    opacity: .05;
+    pointer-events: none;
+  }
+  :root[data-theme="dark"] .bandha-bg,
+  :root:not([data-theme="light"]) .bandha-bg { opacity: .07; }
+
+  /* hero */
+  .hero { margin-bottom: 1.75rem; opacity: 0; transform: translateY(6px); animation: rise .6s ease forwards; display: flex; gap: 1.1rem; align-items: flex-start; padding-right: 2.5rem; }
+  @media (prefers-reduced-motion: reduce) { .hero { opacity: 1; transform: none; animation: none; } }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  @media (max-width: 480px) { .portrait { width: 64px !important; height: 64px !important; font-size: 1.4rem !important; } }
+  .hero h1 { font-size: clamp(1.7rem, 5.5vw, 2.4rem); line-height: 1.15; }
+  .hero .role { font-size: .95rem; line-height: 1.5; margin-top: .55rem; color: var(--body); max-width: 46ch; }
+  .hero .role em { font-style: normal; color: var(--accent); }
+  @media (max-width: 480px) { .hero .role { font-size: .88rem; } }
+  .portrait {
+    flex: 0 0 auto;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: var(--bg-raised);
+    border: 1px solid var(--rule-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Newsreader', serif;
+    font-size: 2rem;
+    color: var(--rule);
+    overflow: hidden;
+  }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+
+  .section { margin-bottom: 1.9rem; }
+  .section > h2 {
+    font-size: 1.25rem;
+    margin-bottom: .75rem;
+    padding-bottom: .35rem;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .lede { max-width: 62ch; }
+
+  /* ledger / timeline */
+  .ledger { position: relative; padding-left: 1.6rem; }
+  .ledger::before {
+    content: "";
+    position: absolute;
+    left: .28rem;
+    top: .5rem;
+    bottom: .5rem;
+    width: 1px;
+    background: var(--rule);
+  }
+  .rung { position: relative; padding-bottom: .85rem; }
+  .rung:last-child { padding-bottom: 0; }
+  .rung::before {
+    content: "";
+    position: absolute;
+    left: -1.6rem;
+    top: .35rem;
+    width: .5rem;
+    height: .5rem;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .rung .yr { font-family: 'Newsreader', serif; font-size: 1.05rem; color: var(--ink); }
+  .rung p { margin: .1rem 0 0; font-size: .95rem; }
+
+  /* now/next */
+  .twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  @media (max-width: 560px) { .twocol { grid-template-columns: 1fr; gap: .9rem; } }
+  .twocol h3 { font-size: 1rem; font-family: 'Inter', sans-serif; font-weight: 600; color: var(--ink); margin-bottom: .6rem; }
+  .twocol ul { margin: 0; padding-left: 1.1rem; }
+  .twocol li { margin-bottom: .25rem; font-size: .95rem; }
+
+  /* publications */
+  .pub-group {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: .85rem;
+    color: var(--rule);
+    margin: 1.1rem 0 .3rem;
+  }
+  .pub-group:first-of-type { margin-top: 0; }
+  .pubs-wrap { counter-reset: ref; }
+  .pubs { list-style: none; margin: 0; padding: 0; }
+  .pubs li {
+    counter-increment: ref;
+    display: grid;
+    grid-template-columns: 2.4rem 1fr;
+    padding: .3rem 0;
+    font-size: .88rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+  .pubs li::before { content: "[" counter(ref) "]"; color: var(--rule); font-variant-numeric: tabular-nums; }
+  .pubs i { color: var(--ink); }
+  .item { margin: 0; font-size: .95rem; }
+  .item strong { font-weight: 600; color: var(--ink); }
+
+  /* projects */
+  .projects { display: grid; gap: .65rem; }
+  .proj { display: grid; grid-template-columns: 1fr; gap: .2rem; }
+  .proj .name { font-family: 'Newsreader', serif; font-size: 1.05rem; color: var(--ink); }
+  .proj .name a { text-decoration: none; }
+  .proj .name a:hover { text-decoration: underline; }
+  .proj p { margin: 0; font-size: .9rem; }
+
+  /* scholars */
+  .scholars { display: grid; gap: .6rem; }
+  .scholar { display: flex; gap: .9rem; align-items: baseline; }
+  .scholar .name { font-family: 'Newsreader', serif; color: var(--ink); flex: 0 0 auto; }
+  .scholar .focus { font-size: .95rem; }
+  .placeholder-note {
+    font-size: .9rem;
+    font-style: italic;
+    color: var(--body);
+    opacity: .75;
+  }
+
+  /* field notes / photos */
+  .filmstrip {
+    display: flex;
+    gap: 1.1rem;
+    overflow-x: auto;
+    padding-bottom: .5rem;
+    scrollbar-width: thin;
+  }
+  .frame {
+    flex: 0 0 220px;
+    margin: 0;
+  }
+  .frame .photo {
+    aspect-ratio: 4/3;
+    background: var(--bg-raised);
+    border: 1px solid var(--rule-soft);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-size: .85rem;
+    color: var(--rule);
+    text-align: center;
+    padding: 1rem;
+  }
+  .frame .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .frame .photo.is-zoomable { cursor: zoom-in; transition: border-color .2s ease, transform .2s ease; }
+  .frame .photo.is-zoomable:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .frame .photo.is-zoomable:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { .frame .photo.is-zoomable:hover { transform: none; } }
+  .frame figcaption {
+    margin-top: .55rem;
+    font-size: .85rem;
+    color: var(--body);
+    line-height: 1.4;
+  }
+  .frame figcaption .place { color: var(--ink); }
+  .frame figcaption .when { color: var(--rule); }
+
+  /* newspaper clippings */
+  .clippings {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+    align-items: start;
+    gap: 1.4rem 1.1rem;
+  }
+  .clip { margin: 0; }
+  .clip-btn {
+    display: block;
+    width: 100%;
+    padding: 0;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+  }
+  .clip-img {
+    display: block;
+    background: var(--bg-raised);
+    border: 1px solid var(--rule-soft);
+    border-radius: 2px;
+    overflow: hidden;
+    transition: border-color .2s ease, transform .2s ease;
+  }
+  /* each clipping keeps its own proportions, portrait or landscape */
+  .clip-img img { width: 100%; height: auto; display: block; }
+  .clip-btn:hover .clip-img { border-color: var(--accent); transform: translateY(-2px); }
+  @media (prefers-reduced-motion: reduce) { .clip-btn:hover .clip-img { transform: none; } }
+  .clip figcaption { margin-top: .5rem; font-size: .85rem; line-height: 1.4; }
+  .clip figcaption .head { display: block; color: var(--ink); font-family: 'Newsreader', serif; font-size: .98rem; line-height: 1.3; }
+  .clip figcaption .when { display: block; color: var(--rule); }
+
+  /* lightbox */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--ink) 92%, transparent);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .9rem;
+    padding: clamp(1rem, 4vw, 2.5rem);
+    padding-top: calc(env(safe-area-inset-top, 0px) + 3.25rem);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .lightbox[hidden] { display: none; }
+  .lightbox img {
+    max-width: 100%;
+    max-height: 82vh;
+    object-fit: contain;
+    background: var(--bg-raised);
+    border-radius: 2px;
+    box-shadow: 0 12px 40px rgba(0,0,0,.45);
+    cursor: zoom-in;
+  }
+  .lightbox.zoomed { justify-content: flex-start; align-items: flex-start; }
+  .lightbox.zoomed img {
+    max-width: none;
+    max-height: none;
+    width: min(2200px, 320vw);
+    cursor: zoom-out;
+  }
+  .lightbox.zoomed .lb-cap { position: sticky; left: 0; }
+  .lb-cap {
+    margin: 0;
+    color: var(--bg);
+    font-size: .9rem;
+    text-align: center;
+    max-width: 60ch;
+  }
+  .lb-cap .hint { display: block; color: color-mix(in srgb, var(--bg) 65%, transparent); font-size: .82rem; margin-top: .25rem; }
+  .lb-close {
+    position: absolute;
+    top: calc(env(safe-area-inset-top, 0px) + 1rem);
+    right: 1.1rem;
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--bg) 45%, transparent);
+    background: none;
+    color: var(--bg);
+    font-size: 1.3rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  footer {
+    border-top: 1px solid var(--rule-soft);
+    padding-top: 1.75rem;
+    font-size: .92rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem 1.1rem;
+  }
+</style>
+</head>
+<body>
+<button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">◐</button>
+
+<svg class="bandha-bg" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <pattern id="bandha" width="80" height="80" patternUnits="userSpaceOnUse">
+      <rect width="80" height="80" fill="none"/>
+      <path d="M40 4 L76 40 L40 76 L4 40 Z" fill="none" stroke="currentColor" stroke-width="1"/>
+      <circle cx="40" cy="40" r="14" fill="none" stroke="currentColor" stroke-width="1"/>
+      <path d="M40 26 L54 40 L40 54 L26 40 Z" fill="none" stroke="currentColor" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="400" height="400" fill="url(#bandha)" color="var(--rule)"/>
+</svg>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div class="portrait" id="portrait"><img src="img/portrait.png" alt="Swarupananda Bissoyi"></div>
+    <div>
+      <h1>Dr. Swarupananda Bissoyi</h1>
+      <p class="role">
+        <em>Asst. Professor-III</em><br>
+        Dept. of Computer Application<br>
+        Maharaja Sriram Chandra Bhanja Deo University<br>
+        Baripada, Odisha, India
+      </p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>About</h2>
+    <p class="lede">I've been an Assistant Professor in the Department of Computer Application at Maharaja Sriram Chandra Bhanja Deo University since 2014. Before academia, I spent eleven years in the software industry — at Jataayu Software (now Mahindra Comviva) and then as a Technical Manager in R&amp;D at Samsung Research India, working across browsers, email, MMS, device management, data sync and healthcare applications on a range of mobile platforms. I topped my MCA class at Berhampur University in 2003 and returned there for a Ph.D. in Computer Science, awarded in 2022. My research interests span data mining, recommender systems, digital humanities and natural language processing, with a particular focus on the Odia language. I'm a die-hard admirer of Kavi Samrat Upendra Bhanja, and much of my current work grows out of studying his Chitrakavyas — pictorial poetry — computationally.</p>
+  </div>
+
+  <div class="section">
+    <h2>The path so far</h2>
+    <div class="ledger">
+      <div class="rung"><div class="yr">2003</div><p>MCA topper, Berhampur University.</p></div>
+      <div class="rung"><div class="yr">2004 – 09</div><p>Jataayu Software, Bangalore (later Mahindra Comviva) — browser, MMS and device management clients across BREW, Windows Mobile, Qtopia and more.</p></div>
+      <div class="rung"><div class="yr">2009 – 14</div><p>Samsung Research India, Bangalore — Technical Manager, R&amp;D. Owned the network and loader modules of Samsung's Android browser across the Galaxy S and Note lines.</p></div>
+      <div class="rung"><div class="yr">2014 – present</div><p>Assistant Professor, Dept. of Computer Application, MSCB University, Baripada.</p></div>
+      <div class="rung"><div class="yr">2022</div><p>Ph.D. in Computer Science, Berhampur University.</p></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Now &amp; next</h2>
+    <div class="twocol">
+      <div>
+        <h3>What I'm working on</h3>
+        <ul>
+          <li>Studying Chitrakavyas computationally</li>
+          <li>A health recommender system using large language models</li>
+          <li>A stemmer / lemmatizer for the Odia language</li>
+          <li>Stylometric authorship analysis of Odia text</li>
+        </ul>
+      </div>
+      <div>
+        <h3>What I'm curious about</h3>
+        <ul>
+          <li>Computer vision for historic Odia manuscripts</li>
+          <li>Recommender systems beyond healthcare</li>
+          <li>Wider digital humanities tooling for Odia literature</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Projects</h2>
+    <div class="projects">
+      <div class="proj"><div class="name"><a href="https://sbissoyi.github.io/chitrakavya-bandhodaya/">Chitrakavya Bandhodaya</a></div><p>A visualization of Kavi Samrat Upendra Bhanja's pictorial-poetry collection.</p></div>
+      <div class="proj"><div class="name"><a href="https://sbissoyi.github.io/shabdamegha/docs/">Shabdamegha</a></div><p>A Python library for rendering word clouds in the Odia script.</p></div>
+      <div class="proj"><div class="name"><a href="https://sbissoyi.github.io/bibliography-in-odia/">Odia Citation &amp; Bibliography Software</a></div><p>Bibliography and citation tooling built for the Odia language.</p></div>
+      <div class="proj"><div class="name"><a href="https://sbissoyi.github.io/creations/odia-unicode-to-akruti.htm">Odia Unicode to Akruti Converter</a></div><p>A free converter between Odia Unicode and the Akruti font encoding.</p></div>
+      <div class="proj"><div class="name"><a href="https://sbissoyi.github.io/creations/taxonomy/index.html">Electronic Taxonomy of Plants</a></div><p>An interdisciplinary visualization built with the Botany department, plus a companion <a href="https://sbissoyi.github.io/creations/taxonomy/search.html">search tool</a>.</p></div>
+      <div class="proj"><div class="name"><a href="https://sbissoyi.github.io/creations/laxman-mishra/index.html">Laxman Mishra Immortalized</a></div><p>Search traditional remedies by symptom, drawn from Laxman Mishra's <em>Anubhuta Jogamala</em>.</p></div>
+      <div class="proj"><div class="name"><a href="https://sbissoyi.github.io/creations/laxman-mishra/drug-disease-map.html">Drug–Disease Map</a></div><p>Mapping diseases to the compounds described in Laxman Mishra's book.</p></div>
+      <div class="proj"><div class="name">Learning Management System</div><p>Built for MSCBU, accessible on the university LAN.</p></div>
+      <div class="proj"><div class="name">Offline Odia Dictionary</div><p>An Android app unifying the Purnachandra Bhasakosha and Chalanti Odia Abhidhan — no internet required.</p></div>
+      <div class="proj"><div class="name"><a href="https://sbissoyi.github.io/creations/family-tree/binchhana.html">Family Tree</a></div><p>A visualization of my own family history.</p></div>
+      <div class="proj"><div class="name"><a href="https://sbissoyi.github.io/creations/sw-career-path-fresher.svg">Software Career Path for a Fresher</a></div><p>A map of how a fresher can navigate into a software career.</p></div>
+    </div>
+  </div>
+
+  <div class="section pubs-wrap">
+    <h2>Publications</h2>
+    <h3 class="pub-group">Journal articles</h3>
+    <ul class="pubs">
+      <li><span>S. K. Das, B. K. Mishra, and S. Bissoyi, &ldquo;Modeling spatial poetic flow in Odia Chitrak&#257;vyas using contour-prioritized graph traversals,&rdquo; <i>AUT Journal of Mathematics and Computing</i>, in press, published online, doi: <a href="https://doi.org/10.22060/ajmc.2025.24448.1426">10.22060/ajmc.2025.24448.1426</a>.</span></li>
+      <li><span>S. Bissoyi, S. K. Das, and S. K. Udgata, &ldquo;A novel method for spotting and recognizing texts in Odia Chitrak&#257;vyas,&rdquo; <i>International Journal on Document Analysis and Recognition</i>, vol. 29, no. 2, pp. 585&ndash;610, 2026, doi: <a href="https://doi.org/10.1007/s10032-026-00570-0">10.1007/s10032-026-00570-0</a>.</span></li>
+      <li><span>S. Das and S. Bissoyi, &ldquo;AI ethics in creative domains: A systematic review of detection, recognition, interpretation, generation, and moral implications in the arts (2000&ndash;2025),&rdquo; <i>AI and Ethics</i>, vol. 6, no. 2, pp. 184&ndash;197, 2026, doi: <a href="https://doi.org/10.1007/s43681-026-01044-z">10.1007/s43681-026-01044-z</a>.</span></li>
+      <li><span>T. K. Das, S. K. Das, S. Bissoyi, and D. K. Patel, &ldquo;Self-adaptive resource allocation in fog&ndash;cloud systems using multi-agent deep reinforcement learning with meta-learning,&rdquo; <i>International Journal of Intelligent Systems and Applications</i>, vol. 18, no. 1, pp. 107&ndash;118, 2026, doi: <a href="https://doi.org/10.5815/ijisa.2026.01.08">10.5815/ijisa.2026.01.08</a>.</span></li>
+      <li><span>C. S. Behera and S. Bissoyi, &ldquo;A framework for secure and interoperable clinical summarization using the Model Context Protocol: Integrating MIMIC-III and FHIR with TinyLlama,&rdquo; <i>Next-Generation Computing Systems and Technologies</i>, vol. 1, no. 2, pp. 91&ndash;101, 2025, doi: <a href="https://doi.org/10.62762/NGCST.2025.784852">10.62762/NGCST.2025.784852</a>.</span></li>
+      <li><span>S. Bissoyi and B. K. Mishra, &ldquo;Leveraging word embeddings for solving word analogies in Odia language,&rdquo; <i>International Journal of Emerging Technologies and Innovative Research</i>, vol. 12, no. 4, pp. n80&ndash;n86, Apr. 2025. [Online]. Available: <a href="http://www.jetir.org/papers/JETIR2504D10.pdf">jetir.org</a></span></li>
+      <li><span>S. Bissoyi and M. R. Patra, &ldquo;A similarity matrix based approach for building patient centric social networks,&rdquo; <i>International Journal of Information Technology</i>, vol. 13, no. 4, pp. 1449&ndash;1455, 2021, doi: <a href="https://doi.org/10.1007/s41870-021-00692-0">10.1007/s41870-021-00692-0</a>.</span></li>
+      <li><span>S. Bissoyi, B. K. Mishra, and R. Kumar, &ldquo;Discovering trending topics from the tweets by Odia news media during COVID-19,&rdquo; <i>International Journal of Machine Learning and Networked Collaborative Engineering</i>, vol. 4, no. 2, pp. 78&ndash;91, 2020, doi: <a href="https://doi.org/10.30991/IJMLNCE.2020v04i02.004">10.30991/IJMLNCE.2020v04i02.004</a>.</span></li>
+      <li><span>S. Bissoyi and M. R. Patra, &ldquo;The Unified Medical Language System (UMLS),&rdquo; <i>North Orissa University Journal of Science and Technology</i>, vols. 5&ndash;6, no. 1, pp. 39&ndash;46, Dec. 2020.</span></li>
+      <li><span>B. K. Mishra, S. Bissoyi, and S. K. Das, &ldquo;Acquisition and extraction of dynamic knowledge using D-Rough Set,&rdquo; <i>International Journal of Computer Science &amp; Informatics</i>, vol. 1, no. 1, pp. 12&ndash;16, 2011.</span></li>
+      <li><span>B. K. Mishra, S. Bissoyi, and S. K. Das, &ldquo;Knowledge acquisition under uncertainty through rough set,&rdquo; <i>International Journal of Technology and Engineering System</i>, vol. 2, no. 3, pp. 294&ndash;300, 2011.</span></li>
+    </ul>
+    <h3 class="pub-group">Edited volumes</h3>
+    <ul class="pubs">
+      <li><span>M. Himabindu, P. K. Swain, and S. Bissoyi, Eds., <i>Recent Trends in Computing, Communication and Applications &mdash; Proceedings of RTCCA-2025</i>. Newredmars Education Pvt. Ltd., 2025, ISBN 978-93-93620-996, doi: <a href="https://doi.org/10.28921/nrme.book.RTCCA.273.2025">10.28921/nrme.book.RTCCA.273.2025</a>.</span></li>
+    </ul>
+    <h3 class="pub-group">Book chapters</h3>
+    <ul class="pubs">
+      <li><span>S. K. Das and S. Bissoyi, &ldquo;Hybrid symbolic&ndash;neural phrase reconstruction for Odia Chitrak&#257;vya under OCR uncertainty,&rdquo; in <i>Proceedings of the National Conference on Emerging Trends in Artificial Intelligence and Digital Systems (ET-AIDS 2026)</i>. Odisha, India: Newredmars Education Pvt. Ltd., 2026, pp. 37&ndash;47, ISBN 978-93-93620-86-6.</span></li>
+      <li><span>H. K. Sahu and S. Bissoyi, &ldquo;Authorship attribution techniques across multilingual contexts: A comprehensive review,&rdquo; in <i>Proceedings of Recent Trends in Computing, Communication and Applications (RTCCA 2025)</i>. Odisha, India: Newredmars Education Pvt. Ltd., 2025, pp. 62&ndash;74, ISBN 978-93-93620-996.</span></li>
+      <li><span>S. Das and S. Bissoyi, &ldquo;Generating synthetic Odia handwritten characters: A comparative study of DCGAN, ScrabbleGAN, HiGAN+ and HWGAN,&rdquo; in <i>Proceedings of Recent Trends in Computing, Communication and Applications (RTCCA 2025)</i>. Odisha, India: Newredmars Education Pvt. Ltd., 2025, pp. 33&ndash;47, ISBN 978-93-93620-996.</span></li>
+      <li><span>S. Das and S. Bissoyi, &ldquo;Odia handwritten character recognition: A comparative study of EfficientNet-B0, ResNet-50, DenseNet-121 and Xception-71 by leveraging GAN,&rdquo; in <i>Intelligent Systems: Proceedings of the 4th International Conference on Machine Learning, IoT and Big Data (ICMIB 2024)</i>, vol. 2, Lecture Notes in Networks and Systems, vol. 1315, S. K. Udgata, S. Sethi, G. Ghinea, and S. K. Kuanar, Eds. Singapore: Springer Nature, 2025, pp. 285&ndash;298, doi: <a href="https://doi.org/10.1007/978-981-97-8160-7_23">10.1007/978-981-97-8160-7_23</a>.</span></li>
+      <li><span>S. Bissoyi and M. R. Patra, &ldquo;Community detection in a patient-centric social network,&rdquo; in <i>Soft Computing Techniques and Applications</i>, Advances in Intelligent Systems and Computing, vol. 1382. Singapore: Springer, 2021, pp. 171&ndash;182, doi: <a href="https://doi.org/10.1007/978-981-15-7394-1_17">10.1007/978-981-15-7394-1_17</a>.</span></li>
+      <li><span>S. Bissoyi and M. R. Patra, &ldquo;Mapping clinical narrative texts of patient discharge summaries to UMLS concepts,&rdquo; in <i>Advanced Computing and Intelligent Engineering: Proceedings of the 3rd International Conference on Advanced Computing and Intelligent Engineering (ICACIE 2018)</i>, Advances in Intelligent Systems and Computing, vol. 1082. Singapore: Springer, 2020, pp. 605&ndash;616, doi: <a href="https://doi.org/10.1007/978-981-15-1081-6_51">10.1007/978-981-15-1081-6_51</a>.</span></li>
+    </ul>
+    <h3 class="pub-group">Conference &amp; seminar papers</h3>
+    <ul class="pubs">
+      <li><span>H. K. Sahu, S. Bissoyi, and S. K. Das, &ldquo;Leveraging transformer models for authorship attribution in low-resource languages: A case study on Odia,&rdquo; in <i>Proceedings of the 2026 International Conference on Intelligent Computing, Networks and Security (IC-ICNS)</i>, Bhubaneswar, India, 2026, pp. 1&ndash;6, doi: <a href="https://doi.org/10.1109/IC-ICNS68863.2026.11537976">10.1109/IC-ICNS68863.2026.11537976</a>.</span></li>
+      <li><span>S. Das and S. Bissoyi, &ldquo;ChitraCrypt-AI: An AI-augmented visual authentication and transient key derivation framework using Odia Chitrak&#257;vya,&rdquo; in <i>Proceedings of the Odisha AI Symposium</i>, Bhubaneswar, India, 2025.</span></li>
+      <li><span>T. R. Sahoo, S. K. Das, and S. Bissoyi, &ldquo;A novel character-level stemmer algorithm for Odia,&rdquo; in <i>Proceedings of the National Conference on Advances in Machine Learning for Data Analytics (AMLDA)</i>, May 7&ndash;8, 2025.</span></li>
+      <li><span>H. K. Sahu and S. Bissoyi, &ldquo;Handling of consistent comparison functions by programming languages,&rdquo; in <i>Proceedings of the National Seminar on Current Progress of Pure &amp; Applied Mathematics in Science &amp; Technology</i>, May 6&ndash;7, 2025.</span></li>
+      <li><span>S. Das, B. Bhukta, and S. Bissoyi, &ldquo;HSRP number detection using YOLOv7,&rdquo; in <i>Proceedings of the National Seminar on Emerging Applications of Artificial Intelligence &amp; Data Science (NSEAAIDS)</i>, 2023.</span></li>
+      <li><span>S. Bissoyi and B. K. Mishra, &ldquo;Finding similar words from Odia news corpus using word embedding,&rdquo; in <i>Proceedings of the National Seminar on Emerging Applications of Artificial Intelligence &amp; Data Science (NSEAAIDS)</i>, 2023.</span></li>
+      <li><span>S. Bissoyi and S. Das, &ldquo;A novel method to correctly reverse Odia Unicode strings,&rdquo; in <i>Proceedings of the National Seminar on Recent Trends in Computing, Communication and Application (RTCCA)</i>, 2023.</span></li>
+      <li><span>S. Barik and S. Bissoyi, &ldquo;Identification of medicinal plants &amp; compounds from Laxman Mishra&rsquo;s book using finite state automata,&rdquo; in <i>Proceedings of the International Conference on Biotechnology and Bioinformatics: Prospective and Challenges (B&amp;B)</i>, 2022.</span></li>
+      <li><span>M. Sahu and S. Bissoyi, &ldquo;Applying topic modeling on tweets in Odia language,&rdquo; in <i>Proceedings of the National Seminar on Innovative Applications of Information Technology</i>, Mar. 2019.</span></li>
+      <li><span>M. Sahu and S. Bissoyi, &ldquo;Automatic topic identification in Odia language,&rdquo; in <i>Proceedings of the National Seminar on Future Trends in Artificial Intelligence &amp; IoT</i>, Mar. 2019.</span></li>
+      <li><span>S. Bissoyi and M. R. Patra, &ldquo;Applying N-gram analysis for UMLS concept identification from clinical texts,&rdquo; in <i>Proceedings of the National Conference on Recent Trends in Computing, Communication and Application</i>, May 2017.</span></li>
+      <li><span>S. Bissoyi, B. K. Mishra, and M. R. Patra, &ldquo;Recommender systems in a patient centric social network&mdash;A survey,&rdquo; in <i>Proceedings of the IEEE International Conference on Signal Processing, Communication, Power and Embedded System (SCOPES)</i>, 2016, pp. 386&ndash;389, doi: <a href="https://doi.org/10.1109/SCOPES.2016.7955858">10.1109/SCOPES.2016.7955858</a>.</span></li>
+      <li><span>J. K. Mantri, P. K. Swain, and S. Bissoyi, &ldquo;Weather forecasting using text mining &amp; decision trees,&rdquo; in <i>Proceedings of the National Seminar on Emerging Trends in Management, Computing &amp; Information Science</i>, Mar. 2016.</span></li>
+      <li><span>M. A. Patil, S. Bhaumik, S. Paul, S. Bissoyi, R. Roy, and S. Ryu, &ldquo;Estimating personalized risk ranking using laboratory test and medical knowledge (UMLS),&rdquo; in <i>Proceedings of the 35th Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC)</i>, 2013, pp. 1274&ndash;1277, doi: <a href="https://doi.org/10.1109/EMBC.2013.6609740">10.1109/EMBC.2013.6609740</a>.</span></li>
+      <li><span>S. Paul, R. Roy, S. Bissoyi, S. Bhaumik, M. A. Patil, and V. S. Bhardwaj, &ldquo;A method to summarize disease-based temporal state of human organ using laboratory test data and UMLS knowledge,&rdquo; in <i>Proceedings of the IEEE 12th International Conference on Bioinformatics &amp; Bioengineering (BIBE)</i>, 2012, pp. 13&ndash;18, doi: <a href="https://doi.org/10.1109/BIBE.2012.6399699">10.1109/BIBE.2012.6399699</a>.</span></li>
+      <li><span>B. K. Mishra, S. Bissoyi, and S. K. Das, &ldquo;Automated knowledge engineering using rough set approach,&rdquo; in <i>Proceedings of the International Conference on Methods and Models in Computer Science (ICM2CS)</i>, 2010, pp. 14&ndash;17.</span></li>
+    </ul>
+    <h3 class="pub-group">Odia writings</h3>
+    <ul class="pubs">
+      <li><span>S. Bissoyi, &ldquo;ଅନ୍ଧକାର ଯୁଗ: ଡିଜିଟାଲ ତଥ୍ୟର ଭବିଷ୍ୟତ,&rdquo; <i>ସାଂଖିକ ଅନ୍ୱେଷ୍ୱଣ (Digital Explorer)</i>, vol. 6, nos. 1&ndash;2, pp. 9&ndash;11, 2026.</span></li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>Patent</h2>
+    <p class="item"><strong>System and method for automatically detecting plagiarism.</strong> S. Bissoyi, S. S. Shankar, S. Dash, K. Anand, S. Biswas, B. Deka and P. Jha. Indian Patent IN&nbsp;581889&nbsp;B1. Application No. 201931034352, filed 26 Aug. 2019; granted 26 Feb. 2026.</p>
+  </div>
+
+  <div class="section">
+    <h2>Grants</h2>
+    <p class="item"><strong>Plagiarism Detection Software for Odia Documents using Fuzzy Neural Network.</strong> Sponsored by the Department of Science &amp; Technology, Government of Odisha (DST-Odisha), ₹10,00,000; 2019–2022 (completed).</p>
+  </div>
+
+  <div class="section">
+    <h2>Research scholars</h2>
+    <div class="scholars">
+      <p class="placeholder-note">Scholar profiles are being added here — send over names and areas of focus and they'll take their place on this ledger.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Newspaper articles</h2>
+    <p class="lede" style="margin-bottom:.9rem;">Odia writing in the newspapers and magazines of Odisha. Tap a clipping to read it full screen.</p>
+    <div class="clippings">
+      <!-- Clippings live in img/ beside this file. To add one, copy a figure below
+           and change the src, the alt text and the two caption lines. Each tile
+           keeps its own proportions, so portrait and landscape both fit. -->
+      <figure class="clip">
+        <button type="button" class="clip-btn" aria-label="Open the clipping &ldquo;ଏଆଇ ଏକ ଦୁଇଧାର ଖଣ୍ଡା&rdquo; full screen">
+          <span class="clip-img"><img src="img/The%20Prameya%20Odia%20daily%2C%2031%20October%202026.jpg" alt="ଏଆଇ ଏକ ଦୁଇଧାର ଖଣ୍ଡା &mdash; The Prameya, 31 October 2026" loading="lazy"></span>
+        </button>
+        <figcaption><span class="head">ଏଆଇ ଏକ ଦୁଇଧାର ଖଣ୍ଡା</span><span class="when">The Prameya &middot; 31 October 2026</span></figcaption>
+      </figure>
+      <figure class="clip">
+        <button type="button" class="clip-btn" aria-label="Open the clipping &ldquo;ଚାଟ୍‌ଜିପିଟିକୁ ବର୍ଷେ ପୂରିଲା&rdquo; full screen">
+          <span class="clip-img"><img src="img/The%20Sakala%20Odia%20daily%2C%2001%20December%202023.jpg" alt="ଚାଟ୍‌ଜିପିଟିକୁ ବର୍ଷେ ପୂରିଲା &mdash; The Sakala, 1 December 2023" loading="lazy"></span>
+        </button>
+        <figcaption><span class="head">ଚାଟ୍‌ଜିପିଟିକୁ ବର୍ଷେ ପୂରିଲା</span><span class="when">The Sakala &middot; 1 December 2023</span></figcaption>
+      </figure>
+      <figure class="clip">
+        <button type="button" class="clip-btn" aria-label="Open the clipping &ldquo;ଇଣ୍ଟରନେଟ୍‌ରେ ଓଡ଼ିଆ ଲିପି ସଙ୍କଟ&rdquo; full screen">
+          <span class="clip-img"><img src="img/The%20Sakala%20Odia%20daily%2C%2004%20September%202023.jpg" alt="ଇଣ୍ଟରନେଟ୍‌ରେ ଓଡ଼ିଆ ଲିପି ସଙ୍କଟ &mdash; The Sakala, 4 September 2023" loading="lazy"></span>
+        </button>
+        <figcaption><span class="head">ଇଣ୍ଟରନେଟ୍‌ରେ ଓଡ଼ିଆ ଲିପି ସଙ୍କଟ</span><span class="when">The Sakala &middot; 4 September 2023</span></figcaption>
+      </figure>
+      <figure class="clip">
+        <button type="button" class="clip-btn" aria-label="Open the clipping &ldquo;‘ଚାଟ୍‌ଜିପିଟି’: ସାମ୍ପ୍ରତିକ ଡିଜିଟାଲ୍‌ ଯୁଗର ନବସ୍ୱାକ୍ଷର&rdquo; full screen">
+          <span class="clip-img"><img src="img/The%20Sakala%20Odia%20daily%2C%2016%20December%202022.jpg" alt="‘ଚାଟ୍‌ଜିପିଟି’: ସାମ୍ପ୍ରତିକ ଡିଜିଟାଲ୍‌ ଯୁଗର ନବସ୍ୱାକ୍ଷର &mdash; The Sakala, 16 December 2022" loading="lazy"></span>
+        </button>
+        <figcaption><span class="head">‘ଚାଟ୍‌ଜିପିଟି’: ସାମ୍ପ୍ରତିକ ଡିଜିଟାଲ୍‌ ଯୁଗର ନବସ୍ୱାକ୍ଷର</span><span class="when">The Sakala &middot; 16 December 2022</span></figcaption>
+      </figure>
+      <figure class="clip">
+        <button type="button" class="clip-btn" aria-label="Open the clipping &ldquo;ଡିଜିଟାଲ୍‌ ସଭ୍ୟତାର ଅସ୍ଥାୟୀ ପଦଚିହ୍ନ&rdquo; full screen">
+          <span class="clip-img"><img src="img/The%20Sakala%20Odia%20daily%2C%2018%20April%202022.jpg" alt="ଡିଜିଟାଲ୍‌ ସଭ୍ୟତାର ଅସ୍ଥାୟୀ ପଦଚିହ୍ନ &mdash; The Sakala, 18 April 2022" loading="lazy"></span>
+        </button>
+        <figcaption><span class="head">ଡିଜିଟାଲ୍‌ ସଭ୍ୟତାର ଅସ୍ଥାୟୀ ପଦଚିହ୍ନ</span><span class="when">The Sakala &middot; 18 April 2022</span></figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Field notes</h2>
+    <div class="filmstrip">
+      <figure class="frame">
+        <div class="photo"><img src="img/northern-regional-AI-hackathon-2026.jpg" alt="northern-regional-AI-hackathon-2026"></div>
+        <figcaption><span class="place">Giving introductory remark as Regional Coordinator in the prize distribution ceremony of Northern Regional AI Hackathon</span> &mdash; <span class="when">MSCB University, 9th December, 2026</span></figcaption>
+      </figure>
+      <figure class="frame">
+        <div class="photo"><img src="img/fmu-29-October-2026.jpg" alt="fmu-29-October-2026"></div>
+        <figcaption><span class="place">Speaking on the topic &ldquo;AI for Arts: Language Translation, Digital Humanities, Creative Writing, Journalism, Media Analytics and Visual Arts&rdquo; at FDP on Introduction to Artificial Intelligence: Concept, Applications and Ethics</span> &mdash; <span class="when">FM University, 29th October, 2026</span></figcaption>
+      </figure>
+      <figure class="frame">
+        <div class="photo"><img src="img/santosh-phd.jpg" alt="santosh-phd"></div>
+        <figcaption><span class="place">Introducing my scholar Santosh Kumar Das who defended his thesis &ldquo;When AI meets Art: Decoding Odia Chitra Kavyas&rdquo;</span> &mdash; <span class="when">MSCB University, 9th October, 2026</span></figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <footer>
+    <a href="mailto:swarupananda@gmail.com">Email</a>
+    <a href="https://mscbu.ac.in/faculty/swarupananda-bissoyi/">University profile</a>
+    <a href="https://mscbu.ac.in/wp-content/uploads/2025/11/S.Bissoyi.pdf">Biosketch (PDF)</a>
+    <a href="https://orcid.org/0000-0002-3995-6857">ORCID</a>
+    <a href="https://scholar.google.com/citations?user=FUnx7SUAAAAJ&hl=en&oi=ao">Google Scholar</a>
+    <a href="https://www.scopus.com/authid/detail.uri?authorId=37019945000">Scopus</a>
+    <a href="https://www.researchgate.net/profile/ABE-1554-2022">ResearchGate</a>
+    <a href="https://github.com/sbissoyi/">GitHub</a>
+    <a href="http://in.linkedin.com/pub/swarupananda-bissoyi/49/940/90a">LinkedIn</a>
+    <a href="https://negabinary.blogspot.com">Technical blog</a>
+    <a href="https://swarupb.blogspot.com">Personal blog</a>
+  </footer>
+
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Newspaper clipping" hidden>
+  <button type="button" class="lb-close" id="lbClose" aria-label="Close">&times;</button>
+  <img id="lbImg" alt="">
+  <p class="lb-cap" id="lbCap"></p>
+</div>
+
+<script>
+  (function() {
+    var btn = document.getElementById('themeToggle');
+    var root = document.documentElement;
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    if (saved) root.setAttribute('data-theme', saved);
+    function current() {
+      if (root.getAttribute('data-theme') === 'dark') return 'dark';
+      if (root.getAttribute('data-theme') === 'light') return 'light';
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    btn.addEventListener('click', function() {
+      var next = current() === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+  })();
+
+  /* full-screen viewer, shared by newspaper clippings and field notes */
+  (function() {
+    var box = document.getElementById('lightbox');
+    var img = document.getElementById('lbImg');
+    var cap = document.getElementById('lbCap');
+    var closeBtn = document.getElementById('lbClose');
+    var opener = null;
+
+    function captionFor(el) {
+      var fig = el.closest('.clip, .frame');
+      if (!fig) return '';
+      var lead = fig.querySelector('.head, .place');
+      var when = fig.querySelector('.when');
+      return [lead ? lead.textContent.trim() : '', when ? when.textContent.trim() : '']
+        .filter(Boolean).join('\u2003\u2014\u2003');
+    }
+
+    function open(el) {
+      var thumb = el.querySelector('img');
+      var src = el.getAttribute('data-full') || (thumb ? thumb.getAttribute('src') : '');
+      if (!src) return;
+      var text = captionFor(el);
+      opener = el;
+      img.setAttribute('src', src);
+      img.setAttribute('alt', text || 'Photograph');
+      cap.innerHTML = '';
+      cap.appendChild(document.createTextNode(text));
+      var hint = document.createElement('span');
+      hint.className = 'hint';
+      hint.textContent = 'Click the image to zoom in \u00b7 Esc to close';
+      cap.appendChild(hint);
+      box.classList.remove('zoomed');
+      box.hidden = false;
+      box.scrollTop = 0; box.scrollLeft = 0;
+      document.body.style.overflow = 'hidden';
+      closeBtn.focus();
+    }
+
+    function close() {
+      box.hidden = true;
+      box.classList.remove('zoomed');
+      img.removeAttribute('src');
+      document.body.style.overflow = '';
+      if (opener) { opener.focus(); opener = null; }
+    }
+
+    var targets = [].slice.call(document.querySelectorAll('.clip-btn, .frame .photo'));
+    targets.forEach(function(el) {
+      if (!el.querySelector('img')) return;
+      if (el.tagName !== 'BUTTON') {
+        /* field-note photos are plain divs: make them behave like buttons */
+        el.classList.add('is-zoomable');
+        el.setAttribute('role', 'button');
+        el.setAttribute('tabindex', '0');
+        el.setAttribute('aria-label', 'Open photograph full screen');
+        el.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+            e.preventDefault();
+            open(el);
+          }
+        });
+      }
+      el.addEventListener('click', function() { open(el); });
+    });
+
+    closeBtn.addEventListener('click', close);
+    img.addEventListener('click', function() {
+      box.classList.toggle('zoomed');
+      box.scrollTop = 0; box.scrollLeft = 0;
+    });
+    box.addEventListener('click', function(e) { if (e.target !== img) close(); });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && !box.hidden) close();
+    });
+  })();
+</script>
+</body>
+</html>
